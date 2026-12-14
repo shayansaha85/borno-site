@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borno Catalogue — Borno &amp; Stitch</title>
+  <meta name="description" content="Bengali proverb and Tripura heritage T-shirts and hoodies.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="catalogue">
+<main id="main">
+  <section class="page-head">
+    <div class="ghost" aria-hidden="true">সংগ্রহ</div>
+    <div class="wrap">
+      <span class="eyebrow">Borno Catalogue</span>
+      <h1 class="h-display" style="margin-top:1.2rem">Every design,<br>every story.</h1>
+      <p class="lede">Choose a collection, pick a T-shirt or hoodie, then open any design to try it in five colours.</p>
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="wrap">
+      <div class="seg" role="group" aria-label="Garment type" id="typeSeg">
+        <button data-type="all">All</button><button data-type="tshirt">T-Shirts</button><button data-type="hoodie">Hoodies</button>
+      </div>
+      <div class="chips" role="group" aria-label="Collection" id="collChips">
+        <button class="chip" data-c="all">All</button>
+        <button class="chip" data-c="proverbs">Proverbs</button>
+        <button class="chip" data-c="tripura">My Tripura</button>
+      </div>
+      <div class="subchips chips" role="group" aria-label="My Tripura" id="subChips" hidden>
+        <button class="chip" data-c="heritage">Heritage</button>
+        <button class="chip" data-c="cultural">Cultural</button>
+      </div>
+      <label class="search"><span class="sr-only">Search designs</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search name, serial, বাংলা…">
+      </label>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="result-bar"><span id="count"></span><span id="label"></span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+  // state lives in the URL so home-page links (?c=heritage) and back/forward work
+  const params = new URLSearchParams(location.search);
+  const state = { type: params.get('type') || 'all', c: params.get('c') || 'all', q: '' };
+  const inTripura = (c) => c === 'tripura' || c === 'heritage' || c === 'cultural';
+  let designs = [];
+
+  function render() {
+    typeSeg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.type === state.type));
+    collChips.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === state.c || (b.dataset.c === 'tripura' && inTripura(state.c))));
+    subChips.hidden = !inTripura(state.c);
+    subChips.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === state.c));
+
+    const q = state.q.toLowerCase();
+    const list = designs.filter((d) =>
+      (state.type === 'all' || d.type === state.type) &&
+      (state.c === 'all' || d.section === state.c || (state.c === 'tripura' && d.section !== 'proverbs')) &&
+      (!q || [d.id, d.name, d.bn, SECTIONS[d.section], TYPES[d.type]].filter(Boolean).join(' ').toLowerCase().includes(q)));
+
+    count.textContent = `${list.length} design${list.length === 1 ? '' : 's'}`;
+    label.textContent = [state.type === 'all' ? 'T-Shirts & Hoodies' : TYPES[state.type] + 's',
+      { all: 'All collections', proverbs: 'Proverbs', tripura: 'My Tripura', heritage: 'My Tripura · Heritage', cultural: 'My Tripura · Cultural' }[state.c]].join(' · ');
+
+    grid.innerHTML = list.length ? list.map((d, i) => `
+      <button class="product" data-id="${esc(d.id)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
+        <div class="pic"><span class="serial">${esc(d.id)}</span><span class="kind">${TYPES[d.type]}</span>
+          ${garment(d.type, d.type === 'hoodie' ? 'purple' : 'black', d.id)}
+          <div class="dots">${Object.values(COLORS).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</div></div>
+        <div class="info"><div><h3>${esc(titleOf(d))}</h3>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ''}</div>
+          <span class="price">${inr(priceOf(d))}</span></div>
+      </button>`).join('')
+      : `<div class="empty">No designs match. <button class="chip" onclick="reset()">Clear filters</button></div>`;
+
+    const url = new URLSearchParams();
+    if (state.type !== 'all') url.set('type', state.type);
+    if (state.c !== 'all') url.set('c', state.c);
+    history.replaceState(null, '', String(url) ? '?' + url : location.pathname);
+  }
+  window.reset = () => { Object.assign(state, { type: 'all', c: 'all', q: '' }); document.getElementById('q').value = ''; render(); };
+
+  typeSeg.onclick = (e) => { const b = e.target.closest('button'); if (b) { state.type = b.dataset.type; render(); } };
+  collChips.onclick = subChips.onclick = (e) => { const b = e.target.closest('button'); if (b) { state.c = b.dataset.c; render(); } };
+  document.getElementById('q').oninput = (e) => { state.q = e.target.value.trim(); render(); };
+  grid.onclick = (e) => { const b = e.target.closest('.product'); if (b) openProduct(designs.find((d) => d.id === b.dataset.id)); };
+
+  getJSON('designs.json')
+    .then((data) => { designs = data.filter((d) => d.id && TYPES[d.type] && SECTIONS[d.section] && priceOf(d) > 0); render(); })
+    .catch(() => { grid.innerHTML = '<div class="empty">Could not load designs/designs.json. Open the site through a web server, not by double-clicking the file.</div>'; });
+</script>
+</body>
+</html>

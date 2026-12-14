@@ -1,0 +1,22 @@
+[
+  { "id": "D001", "section": "proverbs", "type": "tshirt", "price": 699 },
+  { "id": "D002", "section": "proverbs", "type": "tshirt", "price": 399 },
+  { "id": "D003", "section": "proverbs", "type": "tshirt", "price": 399 },
+  { "id": "D004", "section": "proverbs", "type": "tshirt", "price": 699 },
+  { "id": "D005", "section": "heritage", "type": "tshirt", "price": 999 },
+  { "id": "D006", "section": "heritage", "type": "tshirt", "price": 699 },
+  { "id": "D007", "section": "heritage", "type": "tshirt", "price": 999 },
+  { "id": "D008", "section": "cultural", "type": "tshirt", "price": 399 },
+  { "id": "D009", "section": "cultural", "type": "tshirt", "price": 699 },
+  { "id": "D010", "section": "cultural", "type": "tshirt", "price": 999 },
+  { "id": "D011", "section": "proverbs", "type": "hoodie", "price": 1099 },
+  { "id": "D012", "section": "proverbs", "type": "hoodie", "price": 699 },
+  { "id": "D013", "section": "proverbs", "type": "hoodie", "price": 1599 },
+  { "id": "D014", "section": "heritage", "type": "hoodie", "price": 1599 },
+  { "id": "D015", "section": "heritage", "type": "hoodie", "price": 699 },
+  { "id": "D016", "section": "heritage", "type": "hoodie", "price": 1099 },
+  { "id": "D017", "section": "cultural", "type": "hoodie", "price": 1599 },
+  { "id": "D018", "section": "cultural", "type": "hoodie", "price": 699 },
+  { "id": "D019", "section": "cultural", "type": "hoodie", "price": 1099 },
+  { "id": "D020", "section": "cultural", "type": "hoodie", "price": 699 }
+]

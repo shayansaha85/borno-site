@@ -1,0 +1,488 @@
+/* Borno & Stitch — shared site script (no build step, no dependencies) */
+
+const WHATSAPP = "918296582762";
+const TYPES = { tshirt: "T-Shirt", hoodie: "Hoodie" };
+const SIZES = ["S", "M", "L", "XL", "XXL"];
+const COLORS = {
+  black: { name: "Black", hex: "#1E1E20", dot: "⚫" },
+  white: { name: "White", hex: "#F7F5F0", dot: "⚪" },
+  navy: { name: "Navy Blue", hex: "#1E2D4A", dot: "🔵" },
+  purple: { name: "Dark Purple", hex: "#3E2250", dot: "🟣" },
+  maroon: { name: "Maroon", hex: "#641C28", dot: "🔴" },
+};
+const SECTIONS = {
+  proverbs: "Proverbs",
+  heritage: "Heritage",
+  cultural: "Cultural",
+};
+
+const priceOf = (d) => Number(d.price) || 0;
+const titleOf = (d) =>
+  d.name || `${SECTIONS[d.section] || ""} ${TYPES[d.type] || d.id}`.trim();
+const inr = (n) => "₹" + n.toLocaleString("en-IN");
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const collectionOf = (d) =>
+  d.section === "proverbs" ? "Proverbs" : "My Tripura · " + SECTIONS[d.section];
+
+/* ---------- garment mockup (custom studio blanks in assets/garments, print layered on top) ---------- */
+// box = print area as % of the 1000x1200 image [left, top, width, height]; zoom/origin drive the 3 views.
+const GARMENTS = {
+  tshirt: { box: [30, 26, 40, 34], print: 2, fabric: [3.2, "49% 16%"] },
+  hoodie: { box: [32, 33, 36, 30], print: 2.1, fabric: [2.8, "50% 68%"] },
+};
+const VIEWS = {
+  front: "Front",
+  print: "Print close-up",
+  fabric: "Fabric detail",
+};
+
+function garment(type, color, id, view = "front") {
+  const g = GARMENTS[type],
+    [l, t, w, h] = g.box;
+  const printOrigin = `${l + w / 2}% ${t + h / 2}%`;
+  const [scale, origin] =
+    view === "fabric"
+      ? g.fabric
+      : [view === "print" ? g.print : 1, printOrigin];
+  // white garments use the dark-ink file Dxxx-W.png, falling back to Dxxx.png if it does not exist
+  const src = id && `designs/${esc(id)}${color === "white" ? "-W" : ""}.png`;
+  const fallback =
+    color === "white"
+      ? ` onerror="this.onerror=null;this.src='designs/${esc(id)}.png'"`
+      : "";
+  const print =
+    src && view !== "fabric"
+      ? `
+      <div class="print" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">
+        <img src="${src}" alt=""${fallback}>
+        <i class="ink" style="background-image:url(assets/garments/${type}-shade.webp);background-size:${1e4 / w}% ${1e4 / h}%;background-position:${(l / (100 - w)) * 100}% ${(t / (100 - h)) * 100}%;-webkit-mask-image:url(${src});mask-image:url(${src})"></i>
+      </div>`
+      : "";
+  return `<div class="mock" role="img" aria-label="${COLORS[color].name} ${TYPES[type]}${id ? " " + esc(id) : ""}, ${VIEWS[view].toLowerCase()}">
+    <div class="zoom" style="--s:${scale};--ps:${g.print};transform-origin:${origin}">
+      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="lazy">${print}
+    </div></div>`;
+}
+
+/* ---------- data ---------- */
+// shortcut: a static site cannot list a folder, so designs.json is the stock list; add one line per new Dxxx.png.
+const getJSON = (f) =>
+  fetch("designs/" + f, { cache: "no-store" }).then((r) => {
+    if (!r.ok) throw new Error(f);
+    return r.json();
+  });
+
+/* ---------- cart (localStorage) ---------- */
+const CART_KEY = "bs-cart";
+const readCart = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  } catch {
+    return [];
+  }
+};
+let cart = typeof localStorage === "undefined" ? [] : readCart();
+const saveCart = () => {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  renderBag();
+};
+const cartTotal = (items) => items.reduce((s, i) => s + i.price * i.qty, 0);
+
+function addToCart(d, color, size) {
+  const key = `${d.id}|${color}|${size}`;
+  const hit = cart.find((i) => i.key === key);
+  if (hit) hit.qty++;
+  else
+    cart.push({
+      key,
+      id: d.id,
+      name: d.name || "",
+      type: d.type,
+      color,
+      size,
+      price: priceOf(d),
+      qty: 1,
+    });
+  saveCart();
+  const n = document.querySelector(".bag-count");
+  n.classList.remove("bump");
+  void n.offsetWidth;
+  n.classList.add("bump");
+  toast(`${d.id} added to bag`, "View bag", openBag);
+}
+
+/* ---------- WhatsApp order message ---------- */
+const orderRef = (d = new Date()) =>
+  "BS-" +
+  d.toISOString().slice(2, 10).replace(/-/g, "") +
+  "-" +
+  Math.random().toString(36).slice(2, 6).padEnd(4, "0").toUpperCase();
+
+function orderMessage(items, c, ref) {
+  const rule = "━━━━━━━━━━━━━━━━━━";
+  const pcs = items.reduce((s, i) => s + i.qty, 0);
+  const lines = items.flatMap((i, n) => [
+    `*${n + 1}. ${i.id}${i.name ? " · " + i.name : ""}*`,
+    `${i.type === "hoodie" ? "🧥" : "👕"} ${TYPES[i.type]}  │  ${COLORS[i.color].dot} ${COLORS[i.color].name}  │  Size *${i.size}*`,
+    `${i.qty} × ${inr(i.price)} = *${inr(i.price * i.qty)}*`,
+    "",
+  ]);
+  return [
+    "🧵 *BORNO & STITCH*",
+    `_New order · ${ref}_`,
+    rule,
+    "",
+    `🛍️ *ITEMS (${pcs} pc${pcs === 1 ? "" : "s"})*`,
+    "",
+    ...lines,
+    rule,
+    `💰 *TOTAL  ${inr(cartTotal(items))}*`,
+    rule,
+    "",
+    "📦 *DELIVER TO*",
+    `👤 ${c.name}`,
+    `📞 ${c.phone}`,
+    c.email ? `✉️ ${c.email}` : null,
+    `🏠 ${c.address}`,
+    c.landmark ? `📍 Near ${c.landmark}` : null,
+    `🏙️ ${c.city}, ${c.state} – ${c.pin}`,
+    "",
+    "_Please confirm my order and delivery charges._",
+  ]
+    .filter((l) => l !== null)
+    .join("\n");
+}
+const waLink = (text) =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+/* ========================================================= DOM ========================================================= */
+if (typeof document !== "undefined") {
+  const page = document.body.dataset.page;
+  const nav = [
+    ["index.html", "Home", "home"],
+    ["catalogue.html", "Borno Catalogue", "catalogue"],
+    ["blog.html", "Blog", "blog"],
+  ];
+
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header class="site-header"><div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+      <nav class="nav" id="nav" aria-label="Primary">${nav.map(([h, l, p]) => `<a href="${h}"${p === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+      <div class="head-actions">
+        <button class="bag-btn" id="bagBtn" aria-label="Open bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="lbl">Bag</span><span class="bag-count">0</span></button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+      </div></div></header>`,
+  );
+
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    `
+    <footer class="site-footer"><div class="wrap">
+      <div class="top">
+        <div><a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+          <p>Independent streetwear rooted in Bengali proverbs, expressive script and the heritage of Tripura.</p></div>
+        <div><h4>Explore</h4><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
+        <div><h4>Connect</h4><ul>
+          <li><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp · +91 82965 82762</a></li>
+          <li><a href="https://instagram.com/bornostitch" target="_blank" rel="noopener">Instagram · @bornostitch</a></li></ul></div>
+      </div>
+      <div class="footer-word" aria-hidden="true">Borno&amp;Stitch</div>
+      <div class="bottom"><span>© ${new Date().getFullYear()} Borno &amp; Stitch</span><span class="bn">শিকড়ের গল্প, আধুনিক পোশাকে।</span></div>
+    </div></footer>
+
+    <dialog class="pd" id="pd" aria-label="Product"></dialog>
+
+    <dialog class="drawer" id="bag" aria-label="Your bag"><div class="drawer-inner">
+      <div class="drawer-head"><h2 id="bagTitle">Your Bag</h2><button class="x-btn" data-close aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="bagBody"></div>
+      <div class="drawer-foot" id="bagFoot"></div>
+    </div></dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span></span><button></button></div>`,
+  );
+
+  /* header */
+  const menuBtn = document.getElementById("menuBtn"),
+    navEl = document.getElementById("nav");
+  menuBtn.onclick = () =>
+    menuBtn.setAttribute("aria-expanded", navEl.classList.toggle("open"));
+  document.getElementById("bagBtn").onclick = () => openBag();
+
+  /* close dialogs on ✕ or backdrop click */
+  document.querySelectorAll("dialog").forEach((dlg) =>
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+    }),
+  );
+
+  /* toast */
+  let toastTimer;
+  window.toast = (text, action, fn) => {
+    const t = document.getElementById("toast"),
+      b = t.querySelector("button");
+    t.querySelector("span").textContent = text;
+    b.textContent = action || "";
+    b.hidden = !action;
+    b.onclick = () => {
+      t.classList.remove("show");
+      fn && fn();
+    };
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  };
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach(
+        (e) =>
+          e.isIntersecting &&
+          (e.target.classList.add("in"), io.unobserve(e.target)),
+      ),
+    { threshold: 0.12 },
+  );
+  window.observeReveal = () =>
+    document
+      .querySelectorAll(".reveal:not(.in)")
+      .forEach((el) => io.observe(el));
+  observeReveal();
+
+  /* ---------- product dialog ---------- */
+  window.openProduct = (d) => {
+    const dlg = document.getElementById("pd");
+    let color = d.type === "hoodie" ? "purple" : "black",
+      size = "M",
+      view = "front";
+    dlg.innerHTML = `
+      <button class="x-btn" data-close aria-label="Close">✕</button>
+      <div class="pd-grid">
+        <div class="pd-art"><span class="serial">${esc(d.id)}</span><div id="pdArt" class="pd-main"></div>
+          <div class="views" role="radiogroup" aria-label="View">${Object.entries(
+            VIEWS,
+          )
+            .map(
+              ([v, label]) =>
+                `<button class="view" role="radio" data-view="${v}" title="${label}"></button>`,
+            )
+            .join("")}</div></div>
+        <div class="pd-body">
+          <div><span class="eyebrow">${esc(collectionOf(d))}</span>
+            <h2>${esc(titleOf(d))}</h2>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ""}</div>
+          <div class="pd-price">${inr(priceOf(d))}<small>${TYPES[d.type]} · ${SECTIONS[d.section]}</small></div>
+          <div><div class="opt-label">Colour <span id="pdColor"></span></div>
+            <div class="swatches" role="radiogroup" aria-label="Colour">${Object.entries(
+              COLORS,
+            )
+              .map(
+                ([k, c]) =>
+                  `<button class="swatch" role="radio" data-color="${k}" aria-label="${c.name}" style="background:${c.hex}"></button>`,
+              )
+              .join("")}</div></div>
+          <div><div class="opt-label">Size <span>Unisex · relaxed fit</span></div>
+            <div class="sizes" role="radiogroup" aria-label="Size">${SIZES.map((s) => `<button class="size" role="radio" data-size="${s}">${s}</button>`).join("")}</div></div>
+          <button class="btn block" id="pdAdd">Add to bag <span class="arr">→</span></button>
+          <p class="pd-note">Printed to order. You confirm the order and delivery on WhatsApp.</p>
+        </div>
+      </div>`;
+    const sync = () => {
+      dlg.querySelector("#pdArt").innerHTML = garment(
+        d.type,
+        color,
+        d.id,
+        view,
+      );
+      dlg.querySelectorAll(".view").forEach((b) => {
+        b.innerHTML =
+          garment(d.type, color, d.id, b.dataset.view) +
+          `<span>${VIEWS[b.dataset.view]}</span>`;
+        b.setAttribute("aria-checked", b.dataset.view === view);
+      });
+      dlg.querySelector("#pdColor").textContent = COLORS[color].name;
+      dlg
+        .querySelectorAll(".swatch")
+        .forEach((b) =>
+          b.setAttribute("aria-checked", b.dataset.color === color),
+        );
+      dlg
+        .querySelectorAll(".size")
+        .forEach((b) =>
+          b.setAttribute("aria-checked", b.dataset.size === size),
+        );
+    };
+    dlg.querySelectorAll(".swatch").forEach(
+      (b) =>
+        (b.onclick = () => {
+          color = b.dataset.color;
+          sync();
+        }),
+    );
+    dlg.querySelectorAll(".size").forEach(
+      (b) =>
+        (b.onclick = () => {
+          size = b.dataset.size;
+          sync();
+        }),
+    );
+    dlg.querySelectorAll(".view").forEach(
+      (b) =>
+        (b.onclick = () => {
+          view = b.dataset.view;
+          sync();
+        }),
+    );
+    dlg.querySelector("#pdAdd").onclick = () => {
+      addToCart(d, color, size);
+      dlg.close();
+    };
+    sync();
+    dlg.showModal();
+  };
+
+  /* ---------- bag + checkout ---------- */
+  let step = "bag";
+  window.openBag = () => {
+    step = "bag";
+    renderBag();
+    document.getElementById("bag").showModal();
+  };
+
+  window.renderBag = () => {
+    document.querySelector(".bag-count").textContent = cart.reduce(
+      (s, i) => s + i.qty,
+      0,
+    );
+    const body = document.getElementById("bagBody"),
+      foot = document.getElementById("bagFoot");
+    if (!body) return;
+    document.getElementById("bagTitle").textContent =
+      step === "checkout" ? "Checkout" : "Your Bag";
+
+    if (step === "done") {
+      body.innerHTML = `<div class="done"><span class="bn-serif" style="font-size:2.6rem;color:var(--plum)">ধন্যবাদ</span>
+        <b>Order sent to WhatsApp</b><p class="pd-note">Hit send in WhatsApp and we will confirm your order and delivery there.</p></div>`;
+      foot.innerHTML = `<button class="btn block" data-close>Keep browsing</button>`;
+      return;
+    }
+    if (!cart.length) {
+      body.innerHTML = `<div class="bag-empty"><span class="bn-serif">খালি</span>Your bag is empty.</div>`;
+      foot.innerHTML = `<a class="btn block" href="catalogue.html">Browse the catalogue <span class="arr">→</span></a>`;
+      return;
+    }
+    const total = `<div class="total-row"><span>Total · ${cart.reduce((s, i) => s + i.qty, 0)} items</span><b>${inr(cartTotal(cart))}</b></div>`;
+
+    if (step === "bag") {
+      body.innerHTML = cart
+        .map(
+          (i, n) => `
+        <div class="line-item">
+          <div class="thumb">${garment(i.type, i.color, i.id)}</div>
+          <div><h4>${esc(i.name || i.id)}</h4>
+            <div class="meta">${esc(i.id)} · ${TYPES[i.type]} · ${COLORS[i.color].name} · ${i.size}</div>
+            <div class="qty"><button data-q="${n}" data-d="-1" aria-label="Decrease">−</button><output>${i.qty}</output><button data-q="${n}" data-d="1" aria-label="Increase">+</button></div></div>
+          <div class="right"><b>${inr(i.price * i.qty)}</b><button class="remove" data-rm="${n}">Remove</button></div>
+        </div>`,
+        )
+        .join("");
+      foot.innerHTML =
+        total +
+        `<button class="btn block" id="toCheckout">Checkout <span class="arr">→</span></button>`;
+      body.querySelectorAll("[data-q]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const i = cart[b.dataset.q];
+            i.qty += +b.dataset.d;
+            if (i.qty < 1) cart.splice(b.dataset.q, 1);
+            saveCart();
+          }),
+      );
+      body.querySelectorAll("[data-rm]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            cart.splice(b.dataset.rm, 1);
+            saveCart();
+          }),
+      );
+      foot.querySelector("#toCheckout").onclick = () => {
+        step = "checkout";
+        renderBag();
+      };
+      return;
+    }
+
+    // checkout
+    const saved = JSON.parse(localStorage.getItem("bs-customer") || "{}");
+    const f = (id, label, opts = "", full = false, opt = false) => `
+      <div class="field${full ? " full" : ""}"><label for="c-${id}">${label}${opt ? " <i>(optional)</i>" : ""}</label>
+      ${
+        id === "address"
+          ? `<textarea id="c-${id}" name="${id}" ${opts}>${esc(saved[id] || "")}</textarea>`
+          : `<input id="c-${id}" name="${id}" value="${esc(saved[id] || "")}" ${opts}>`
+      }</div>`;
+    body.innerHTML = `
+      <button class="back-link" id="backBag">← Back to bag</button>
+      <form class="form" id="coForm" novalidate>
+        ${f("name", "Full name", 'required autocomplete="name"', true)}
+        ${f("phone", "Phone", 'required type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile" autocomplete="tel-national"')}
+        ${f("email", "Email", 'type="email" autocomplete="email"', false, true)}
+        ${f("address", "Full address", 'required autocomplete="street-address" placeholder="House, street, area"', true)}
+        ${f("landmark", "Landmark", "", true, true)}
+        ${f("pin", "PIN code", 'required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code"')}
+        ${f("city", "City", 'required autocomplete="address-level2"')}
+        ${f("state", "State", 'required autocomplete="address-level1"', true)}
+      </form>`;
+    foot.innerHTML =
+      total +
+      `<button class="btn block" type="submit" form="coForm">Place order on WhatsApp <span class="arr">→</span></button>
+      <div class="wa-note">Opens WhatsApp with your order filled in. Nothing is charged here.</div>`;
+    body.querySelector("#backBag").onclick = () => {
+      step = "bag";
+      renderBag();
+    };
+    const form = body.querySelector("#coForm");
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      form.classList.add("tried");
+      if (!form.checkValidity()) {
+        form.querySelector(":invalid").focus();
+        toast("Please fill the required fields");
+        return;
+      }
+      const c = Object.fromEntries(
+        [...new FormData(form)].map(([k, v]) => [k, v.trim()]),
+      );
+      localStorage.setItem("bs-customer", JSON.stringify(c));
+      window.open(
+        waLink(orderMessage(cart, c, orderRef())),
+        "_blank",
+        "noopener",
+      );
+      cart = [];
+      step = "done";
+      saveCart();
+    };
+  };
+  renderBag();
+}
+
+if (typeof module !== "undefined")
+  module.exports = {
+    orderMessage,
+    orderRef,
+    waLink,
+    priceOf,
+    titleOf,
+    cartTotal,
+  };

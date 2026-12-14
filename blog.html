@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Borno &amp; Stitch</title>
+  <meta name="description" content="Stories behind the designs: Bengali proverbs, Tripura heritage and how we print.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="blog">
+<main id="main">
+  <section class="page-head" id="head">
+    <div class="ghost" aria-hidden="true">গল্প</div>
+    <div class="wrap">
+      <span class="eyebrow">The Journal</span>
+      <h1 class="h-display" style="margin-top:1.2rem">Stories behind<br>the stitch.</h1>
+      <p class="lede">Notes on the proverbs, places and printing that go into every piece.</p>
+    </div>
+  </section>
+  <div class="wrap" id="blog"></div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+  const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  let posts = [];
+
+  function render() {
+    const post = posts.find((p) => '#' + p.slug === location.hash);
+    head.hidden = !!post;
+    if (post) {
+      document.title = post.title + ' — Borno & Stitch';
+      blog.innerHTML = `<article class="article">
+        <a class="back-link" href="#">← All stories</a>
+        <div class="post-card" style="padding:0;border:0"><div class="meta"><b>${esc(post.tag || '')}</b><span>${fmt(post.date)}</span></div></div>
+        <h1>${esc(post.title)}</h1>
+        ${(post.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}
+        <a class="btn ghost" href="catalogue.html" style="margin-top:1.6rem">Shop the catalogue <span class="arr">→</span></a>
+      </article>`;
+      scrollTo(0, 0);
+      return;
+    }
+    document.title = 'Blog — Borno & Stitch';
+    blog.innerHTML = posts.length ? `<div class="posts">${posts.map((p) => `
+      <a class="post-card reveal" href="#${esc(p.slug)}">
+        <div class="meta"><b>${esc(p.tag || '')}</b><span>${fmt(p.date)}</span></div>
+        <h2>${esc(p.title)}</h2><p>${esc(p.excerpt || '')}</p><span class="go">Read story →</span>
+      </a>`).join('')}</div>` : '<p class="empty">No stories yet.</p>';
+    observeReveal();
+  }
+
+  addEventListener('hashchange', render);
+  getJSON('blog.json')
+    .then((data) => { posts = data.sort((a, b) => b.date.localeCompare(a.date)); render(); })
+    .catch(() => { blog.innerHTML = '<p class="empty">Could not load designs/blog.json. Open the site through a web server.</p>'; });
+</script>
+</body>
+</html>
