@@ -10,6 +10,11 @@ const COLORS = {
   purple: { name: "Dark Purple", hex: "#3E2250", dot: "🟣" },
   maroon: { name: "Maroon", hex: "#641C28", dot: "🔴" },
 };
+const COLOR_KEYS = Object.keys(COLORS);
+const cardColor = (d, i = 0) => {
+  const n = parseInt(String(d.id).replace(/\D/g, ""), 10);
+  return COLORS[d.color] ? d.color : COLOR_KEYS[(n > 0 ? n - 1 : i) % COLOR_KEYS.length];
+};
 const SECTIONS = {
   proverbs: "Proverbs",
   heritage: "Heritage",
@@ -261,9 +266,9 @@ if (typeof document !== "undefined") {
   observeReveal();
 
   /* ---------- product dialog ---------- */
-  window.openProduct = (d) => {
+  window.openProduct = (d, initialColor) => {
     const dlg = document.getElementById("pd");
-    let color = d.type === "hoodie" ? "purple" : "black",
+    let color = COLORS[initialColor] ? initialColor : cardColor(d),
       size = "M",
       view = "front";
     dlg.innerHTML = `

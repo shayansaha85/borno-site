@@ -18,5 +18,7 @@
   { "id": "D017", "section": "cultural", "type": "hoodie", "price": 1599 },
   { "id": "D018", "section": "cultural", "type": "hoodie", "price": 699 },
   { "id": "D019", "section": "cultural", "type": "hoodie", "price": 1099 },
-  { "id": "D020", "section": "cultural", "type": "hoodie", "price": 699 }
+  { "id": "D020", "section": "cultural", "type": "hoodie", "price": 699 },
+  { "id": "D021", "section": "proverbs", "type": "hoodie", "price": 1099 },
+  { "id": "D021", "section": "proverbs", "type": "tshirt", "price": 299 }
 ]

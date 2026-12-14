@@ -72,9 +72,9 @@
       { all: 'All collections', proverbs: 'Proverbs', tripura: 'My Tripura', heritage: 'My Tripura · Heritage', cultural: 'My Tripura · Cultural' }[state.c]].join(' · ');
 
     grid.innerHTML = list.length ? list.map((d, i) => `
-      <button class="product" data-id="${esc(d.id)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
+      <button class="product" data-id="${esc(d.id)}" data-color="${cardColor(d, i)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
         <div class="pic"><span class="serial">${esc(d.id)}</span><span class="kind">${TYPES[d.type]}</span>
-          ${garment(d.type, d.type === 'hoodie' ? 'purple' : 'black', d.id)}
+          ${garment(d.type, cardColor(d, i), d.id)}
           <div class="dots">${Object.values(COLORS).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</div></div>
         <div class="info"><div><h3>${esc(titleOf(d))}</h3>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ''}</div>
           <span class="price">${inr(priceOf(d))}</span></div>
@@ -91,7 +91,7 @@
   typeSeg.onclick = (e) => { const b = e.target.closest('button'); if (b) { state.type = b.dataset.type; render(); } };
   collChips.onclick = subChips.onclick = (e) => { const b = e.target.closest('button'); if (b) { state.c = b.dataset.c; render(); } };
   document.getElementById('q').oninput = (e) => { state.q = e.target.value.trim(); render(); };
-  grid.onclick = (e) => { const b = e.target.closest('.product'); if (b) openProduct(designs.find((d) => d.id === b.dataset.id)); };
+  grid.onclick = (e) => { const b = e.target.closest('.product'); if (b) openProduct(designs.find((d) => d.id === b.dataset.id), b.dataset.color); };
 
   getJSON('designs.json')
     .then((data) => { designs = data.filter((d) => d.id && TYPES[d.type] && SECTIONS[d.section] && priceOf(d) > 0); render(); })
