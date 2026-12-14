@@ -101,7 +101,7 @@ const saveCart = () => {
 const cartTotal = (items) => items.reduce((s, i) => s + i.price * i.qty, 0);
 
 function addToCart(d, color, size) {
-  const key = `${d.id}|${color}|${size}`;
+  const key = `${d.id}|${d.type}|${color}|${size}`;
   const hit = cart.find((i) => i.key === key);
   if (hit) hit.qty++;
   else
