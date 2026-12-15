@@ -3,20 +3,32 @@
   { "id": "D002", "name": "Too Clever Trap", "section": "proverbs", "type": "tshirt", "price": 399 },
   { "id": "D003", "name": "All Bark No Rain", "section": "proverbs", "type": "tshirt", "price": 399 },
   { "id": "D004", "name": "Wings on My Pocket", "section": "proverbs", "type": "tshirt", "price": 699 },
-  { "id": "D005", "name": "Neermahal · Lake Palace", "section": "heritage", "type": "tshirt", "price": 999 },
-  { "id": "D006", "name": "Unakoti · Stone Gods", "section": "heritage", "type": "tshirt", "price": 699 },
-  { "id": "D007", "name": "Ujjayanta · Royal Dome", "section": "heritage", "type": "tshirt", "price": 999 },
-  { "id": "D008", "name": "Risa · Woven Pride", "section": "cultural", "type": "tshirt", "price": 399 },
-  { "id": "D009", "name": "Garia · Harvest Beat", "section": "cultural", "type": "tshirt", "price": 699 },
-  { "id": "D010", "name": "Hojagiri · Balance", "section": "cultural", "type": "tshirt", "price": 999 },
-  { "id": "D011", "name": "Snooze Syndicate", "section": "proverbs", "type": "hoodie", "price": 1099 },
-  { "id": "D012", "name": "Cheat Day Club", "section": "proverbs", "type": "hoodie", "price": 699 },
-  { "id": "D013", "name": "Blame the Courtyard", "section": "proverbs", "type": "hoodie", "price": 1599 },
-  { "id": "D014", "name": "Tripura Sundari · Matabari", "section": "heritage", "type": "hoodie", "price": 1599 },
-  { "id": "D015", "name": "Bhuvaneshwari · River Temple", "section": "heritage", "type": "hoodie", "price": 699 },
-  { "id": "D016", "name": "Dumboor · 48 Islands", "section": "heritage", "type": "hoodie", "price": 1099 },
-  { "id": "D017", "name": "Kharchi · Sacred Roots", "section": "cultural", "type": "hoodie", "price": 1599 },
-  { "id": "D018", "name": "Bamboo & Cane Craft", "section": "cultural", "type": "hoodie", "price": 699 },
-  { "id": "D019", "name": "Rignai · Heritage Drape", "section": "cultural", "type": "hoodie", "price": 1099 },
-  { "id": "D020", "name": "Mamita · Harvest Dance", "section": "cultural", "type": "hoodie", "price": 699 }
+  { "id": "D001", "name": "Life Is a Journey", "section": "proverbs", "type": "hoodie", "price": 699 },
+  { "id": "D002", "name": "Too Clever Trap", "section": "proverbs", "type": "hoodie", "price": 399 },
+  { "id": "D003", "name": "All Bark No Rain", "section": "proverbs", "type": "hoodie", "price": 399 },
+  { "id": "D004", "name": "Wings on My Pocket", "section": "cultural", "type": "hoodie", "price": 699 },
+  { "id": "D005", "name": "Chakma", "section": "cultural", "type": "tshirt", "price": 699 },
+  { "id": "D005", "name": "Chakma", "section": "cultural", "type": "hoodie", "price": 1099 },
+
+  { "id": "D006", "name": "Jamatia", "section": "cultural", "type": "tshirt", "price": 699 },
+  { "id": "D006", "name": "Jamatia", "section": "cultural", "type": "hoodie", "price": 1099 },
+
+  { "id": "D007", "name": "Neermahal", "section": "heritage", "type": "tshirt", "price": 699 },
+  { "id": "D007", "name": "Neermahal", "section": "heritage", "type": "hoodie", "price": 1099 },
+
+  { "id": "D008", "name": "Pilak", "section": "heritage", "type": "tshirt", "price": 699 },
+  { "id": "D008", "name": "Pilak", "section": "heritage", "type": "hoodie", "price": 1099 },
+
+  { "id": "D009", "name": "Reang", "section": "cultural", "type": "tshirt", "price": 699 },
+  { "id": "D009", "name": "Reang", "section": "cultural", "type": "hoodie", "price": 1099 },
+
+  { "id": "D010", "name": "Tripuri", "section": "cultural", "type": "tshirt", "price": 699 },
+  { "id": "D010", "name": "Tripuri", "section": "cultural", "type": "hoodie", "price": 1099 },
+
+  { "id": "D011", "name": "Ujjayanta Palace", "section": "heritage", "type": "tshirt", "price": 699 },
+  { "id": "D011", "name": "Ujjayanta Palace", "section": "heritage", "type": "hoodie", "price": 1099 },
+
+  { "id": "D012", "name": "Unakoti", "section": "heritage", "type": "tshirt", "price": 699 },
+  { "id": "D012", "name": "Unakoti", "section": "heritage", "type": "hoodie", "price": 1099 }
 ]
+
