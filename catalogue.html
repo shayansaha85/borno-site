@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Borno Catalogue — Borno &amp; Stitch</title>
+  <title>Borno Catalogue - Borno &amp; Stitch</title>
   <meta name="description" content="Bengali proverb and Tripura heritage T-shirts and hoodies.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#F7F4EE">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla&display=swap"></noscript>
+  <link rel="preload" as="fetch" href="designs/designs.json" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="catalogue">
@@ -76,7 +78,7 @@
     grid.innerHTML = list.length ? list.map((d, i) => `
       <button class="product" data-id="${esc(d.id)}" data-type="${esc(d.type)}" data-color="${cardColor(d, i)}" style="animation-delay:${Math.min(i, 12) * 40}ms">
         <div class="pic"><span class="serial">${esc(d.id)}</span><span class="kind">${TYPES[d.type]}</span>
-          ${garment(d.type, cardColor(d, i), d.id)}
+          ${garment(d.type, cardColor(d, i), d.id, 'front', i < 4)}
           <div class="dots">${Object.values(COLORS).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</div></div>
         <div class="info"><div><h3>${esc(titleOf(d))}</h3>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ''}</div>
           <span class="price">${inr(priceOf(d))}</span></div>

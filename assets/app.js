@@ -65,6 +65,7 @@ function garment(type, color, id, view = "front", eager = false) {
         : [`${base}.png`])
     : [];
   const load = eager ? "eager" : "lazy";
+  const prio = eager ? ' fetchpriority="high"' : "";
   const onErr = `const f=(this.dataset.fb||'').split(',').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join(',');}else{this.onerror=null;}`;
   // apply mask-image on load so offscreen lazy prints don't trigger eager downloads via CSS mask-image
   const onLoad = `const s=this.nextElementSibling;if(s)s.style.webkitMaskImage=s.style.maskImage='url('+(this.currentSrc||this.src)+')'`;
@@ -72,20 +73,20 @@ function garment(type, color, id, view = "front", eager = false) {
     src && view !== "fabric"
       ? `
       <div class="print" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">
-        <img src="${src}" alt="" loading="${load}" decoding="async" data-fb="${fallbacks.join(",")}" onerror="${onErr}" onload="${onLoad}">
+        <img src="${src}" alt="" loading="${load}" decoding="async"${prio} data-fb="${fallbacks.join(",")}" onerror="${onErr}" onload="${onLoad}">
         <i class="ink" style="background-image:url(assets/garments/${type}-shade.webp);background-size:${1e4 / w}% ${1e4 / h}%;background-position:${(l / (100 - w)) * 100}% ${(t / (100 - h)) * 100}%"></i>
       </div>`
       : "";
   return `<div class="mock" role="img" aria-label="${COLORS[color].name} ${TYPES[type]}${id ? " " + esc(id) : ""}, ${VIEWS[view].toLowerCase()}">
     <div class="zoom" style="--s:${scale};--ps:${g.print};transform-origin:${origin}">
-      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="${load}" decoding="async">${print}
+      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="${load}" decoding="async"${prio}>${print}
     </div></div>`;
 }
 
 /* ---------- data ---------- */
 // shortcut: a static site cannot list a folder, so designs.json is the stock list; add one line per new Dxxx.png.
 const getJSON = (f) =>
-  fetch("designs/" + f).then((r) => {
+  fetch("designs/" + f, { mode: "cors", credentials: "same-origin" }).then((r) => {
     if (!r.ok) throw new Error(f);
     return r.json();
   });
@@ -361,6 +362,11 @@ if (typeof document !== "undefined") {
     };
     sync();
     dlg.showModal();
+    // Preload sibling garment colours + white print variant so swatch taps feel instant
+    COLOR_KEYS.forEach((k) => {
+      if (k !== color) new Image().src = `assets/garments/${d.type}-${k}.webp`;
+    });
+    if (d.id && color !== "white") new Image().src = `designs/${d.id}-W.webp`;
   };
 
   /* ---------- bag + checkout ---------- */

@@ -136,7 +136,7 @@ button { cursor: pointer; }
 @media (max-width: 760px) { .site-footer .top { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0 2.5rem; } .site-footer .bottom { flex-direction: column; gap: .4rem; } }
 
 /* ---------- garment mockup ---------- */
-.mock { position: relative; width: 100%; aspect-ratio: 5 / 6; overflow: hidden; }
+.mock { position: relative; width: 100%; aspect-ratio: 5 / 6; overflow: hidden; contain: layout style; }
 .mock .zoom { position: absolute; inset: 0; transform: scale(var(--s, 1)); transition: transform .8s var(--ease); }
 .mock .base { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(40, 30, 20, .2)); }
 .mock .print { position: absolute; display: grid; place-items: center; }
@@ -354,6 +354,7 @@ button { cursor: pointer; }
 .product {
   display: flex; flex-direction: column; text-align: left; background: var(--paper); border: 1px solid var(--line);
   padding: 0; transition: border-color .3s, transform .5s var(--ease); animation: fadeUp .7s var(--ease) both;
+  content-visibility: auto; contain-intrinsic-size: 240px 310px;
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } }
 .product:hover { border-color: var(--ink); transform: translateY(-4px); }
@@ -385,6 +386,7 @@ dialog[open] { animation: pop .45s var(--ease); }
 .view:hover { border-color: rgba(17,17,17,.4); }
 .view[aria-checked="true"] { border-color: var(--ink); }
 .view[aria-checked="true"] span { color: var(--ink); }
+.view .ink { display: none; }
 .pd-art .serial { position: absolute; top: 1.2rem; left: 1.3rem; font: 600 11px/1 var(--sans); letter-spacing: .2em; color: var(--earth); }
 .pd-body { padding: 2.6rem 2.4rem; display: flex; flex-direction: column; gap: 1.5rem; }
 .pd-body h2 { margin: .4rem 0 0; font: 700 2rem/1.05 var(--display); letter-spacing: -.03em; }
