@@ -92,13 +92,13 @@ function garment(type, color, id, view = "front", eager = false) {
     src && view !== "fabric"
       ? `
       <div class="print" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">
-        <img src="${src}" alt="" loading="${load}" decoding="async"${prio} data-fb="${fallbacks.join(",")}" onerror="${onErr}" onload="${onLoad}">
+        <img src="${src}" alt="" loading="${load}" decoding="${eager ? "sync" : "async"}"${prio} data-fb="${fallbacks.join(",")}" onerror="${onErr}" onload="${onLoad}">
         <i class="ink" style="background-image:url(assets/garments/${type}-shade.webp);background-size:${1e4 / w}% ${1e4 / h}%;background-position:${(l / (100 - w)) * 100}% ${(t / (100 - h)) * 100}%"></i>
       </div>`
       : "";
   return `<div class="mock" role="img" aria-label="${COLORS[color].name} ${TYPES[type]}${id ? " " + esc(id) : ""}, ${VIEWS[view].toLowerCase()}">
     <div class="zoom" style="--s:${scale};--ps:${g.print};transform-origin:${origin}">
-      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="${load}" decoding="async"${prio}>${print}
+      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="${load}" decoding="${eager ? "sync" : "async"}"${prio}>${print}
     </div></div>`;
 }
 

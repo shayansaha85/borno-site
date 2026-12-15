@@ -1,6 +1,5 @@
-// ponytail: stale-while-revalidate for static images/fonts (instant render) + network-first for pages/data
-const CACHE = "bs-v2";
-const IMMUTABLE = /\.(?:webp|png|jpg|jpeg|svg|woff2)$/i;
+// ponytail: network-first SW for Android PWA installability (manual refresh always fetches fresh)
+const CACHE = "bs-v6";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) =>
@@ -12,20 +11,6 @@ self.addEventListener("activate", (e) =>
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.location.origin)) return;
-  if (IMMUTABLE.test(new URL(e.request.url).pathname)) {
-    e.respondWith(
-      caches.open(CACHE).then((c) =>
-        c.match(e.request).then((hit) => {
-          const net = fetch(e.request).then((res) => {
-            if (res.ok) c.put(e.request, res.clone());
-            return res;
-          });
-          return hit || net;
-        }),
-      ),
-    );
-    return;
-  }
   e.respondWith(
     fetch(e.request)
       .then((res) => {

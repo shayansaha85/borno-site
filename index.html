@@ -25,7 +25,7 @@
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla&display=swap"
     /></noscript>
     <link rel="preload" as="fetch" href="designs/designs.json" crossorigin />
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=6" />
   </head>
   <body data-page="home">
     <main id="main">
@@ -61,8 +61,8 @@
             </div>
           </div>
 
-          <div class="stage" aria-hidden="true">
-            <div class="stamp">
+          <div class="stage">
+            <div class="stamp" aria-hidden="true">
               <svg viewBox="0 0 118 118">
                 <defs>
                   <path
@@ -84,18 +84,18 @@
               </svg>
               <span><small>BORNO</small>&amp;</span>
             </div>
-            <div class="card c1">
-              <div id="heroA"></div>
+            <a class="card c1" href="catalogue.html" aria-label="Browse T-shirts in catalogue">
+              <div id="heroA" class="hero-slot"></div>
               <div class="cap">
                 <span id="heroAName"></span><em id="heroAPrice"></em>
               </div>
-            </div>
-            <div class="card c2">
-              <div id="heroB"></div>
+            </a>
+            <a class="card c2" href="catalogue.html" aria-label="Browse Hoodies in catalogue">
+              <div id="heroB" class="hero-slot"></div>
               <div class="cap">
                 <span id="heroBName"></span><em id="heroBPrice"></em>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </section>
@@ -378,7 +378,7 @@
         </div>
       </section>
     </main>
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=6"></script>
     <script>
       const proverbs = [
         "অতি চালাকের গলায় দড়ি",
@@ -412,17 +412,25 @@
             return ps.length ? inr(Math.min(...ps)) : null;
           };
           if (minBy("tshirt")) minTeePrice.textContent = minBy("tshirt");
-          const tee = designs.find((d) => d.type === "tshirt"),
-            hood = designs.find((d) => d.type === "hoodie");
-          [
-            [heroA, heroAName, heroAPrice, tee, "black"],
-            [heroB, heroBName, heroBPrice, hood, "purple"],
-          ].forEach(([art, name, price, d, col]) => {
+          const tees = designs.filter((d) => d.type === "tshirt"),
+            hoods = designs.filter((d) => d.type === "hoodie");
+          const setHero = ([art, name, price], d, col, eager = false) => {
             if (!d) return;
-            art.innerHTML = garment(d.type, col, d.id, "front", true);
+            art.innerHTML = garment(d.type, col, d.id, "front", eager);
             name.textContent = titleOf(d);
             price.textContent = inr(priceOf(d));
-          });
+          };
+          const pick = (arr, exclude) => {
+            const pool = arr.filter((x) => !exclude.includes(x));
+            return (pool.length ? pool : arr)[Math.floor(Math.random() * (pool.length ? pool.length : arr.length))];
+          };
+          const HERO_COLS = ["black", "navy", "purple", "maroon"];
+          const tee = pick(tees, []),
+            hood = pick(hoods.filter((h) => h.id !== tee?.id), []) || hoods[0];
+          const colA = pick(HERO_COLS, []),
+            colB = pick(HERO_COLS, [colA]);
+          setHero([heroA, heroAName, heroAPrice], tee, colA, true);
+          setHero([heroB, heroBName, heroBPrice], hood, colB, true);
           // Keep collection cards synced with live designs.json stock while falling back to defaults
           const collMap = {
             proverbs: ["tshirt", "black"],
