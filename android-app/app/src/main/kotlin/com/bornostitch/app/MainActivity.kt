@@ -157,7 +157,7 @@ private fun BornoBrowserScreen() {
                 }
               }
 
-              // Forward window.open(..., "_blank") such as WhatsApp checkout links to the system handler
+              // Forward window.open(..., "_blank") such as Call / WhatsApp checkout links to the system handler
               override fun onCreateWindow(
                 view: WebView,
                 isDialog: Boolean,

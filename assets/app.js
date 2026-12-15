@@ -13,7 +13,9 @@ const COLORS = {
 const COLOR_KEYS = Object.keys(COLORS);
 const cardColor = (d, i = 0) => {
   const n = parseInt(String(d.id).replace(/\D/g, ""), 10);
-  return COLORS[d.color] ? d.color : COLOR_KEYS[(n > 0 ? n - 1 : i) % COLOR_KEYS.length];
+  return COLORS[d.color]
+    ? d.color
+    : COLOR_KEYS[(n > 0 ? n - 1 : i) % COLOR_KEYS.length];
 };
 const SECTIONS = {
   proverbs: "Proverbs",
@@ -60,9 +62,9 @@ function garment(type, color, id, view = "front", eager = false) {
   const base = id && `designs/${esc(id)}`;
   const src = base && `${base}${color === "white" ? "-W" : ""}.webp`;
   const fallbacks = base
-    ? (color === "white"
-        ? [`${base}.webp`, `${base}-W.png`, `${base}.png`]
-        : [`${base}.png`])
+    ? color === "white"
+      ? [`${base}.webp`, `${base}-W.png`, `${base}.png`]
+      : [`${base}.png`]
     : [];
   const load = eager ? "eager" : "lazy";
   const prio = eager ? ' fetchpriority="high"' : "";
@@ -86,10 +88,12 @@ function garment(type, color, id, view = "front", eager = false) {
 /* ---------- data ---------- */
 // shortcut: a static site cannot list a folder, so designs.json is the stock list; add one line per new Dxxx.png.
 const getJSON = (f) =>
-  fetch("designs/" + f, { mode: "cors", credentials: "same-origin" }).then((r) => {
-    if (!r.ok) throw new Error(f);
-    return r.json();
-  });
+  fetch("designs/" + f, { mode: "cors", credentials: "same-origin" }).then(
+    (r) => {
+      if (!r.ok) throw new Error(f);
+      return r.json();
+    },
+  );
 
 /* ---------- cart (localStorage) ---------- */
 const CART_KEY = "bs-cart";
@@ -207,8 +211,9 @@ if (typeof document !== "undefined") {
           <p>Independent streetwear rooted in Bengali proverbs, expressive script and the heritage of Tripura.</p></div>
         <div><h4>Explore</h4><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
         <div><h4>Connect</h4><ul>
-          <li><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp · +91 82965 82762</a></li>
-          <li><a href="https://instagram.com/bornostitch" target="_blank" rel="noopener">Instagram · @bornostitch</a></li></ul></div>
+          <li><a href="mailto:bornostitch@gmail.com" aria-label="Email bornostitch@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>bornostitch@gmail.com</a></li>
+          <li><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="WhatsApp +91 82965 82762"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592z"/><path d="M11.536 9.687c-.194-.097-1.147-.566-1.325-.631-.178-.065-.307-.097-.437.097-.13.194-.502.631-.615.761-.113.13-.227.146-.421.049-.194-.097-.82-.302-1.561-.963-.577-.515-.966-1.15-1.08-1.345-.113-.194-.012-.299.085-.396.087-.087.194-.227.291-.34.097-.113.13-.194.194-.324.065-.13.032-.243-.016-.34-.049-.097-.437-1.053-.599-1.441-.158-.378-.318-.327-.437-.333l-.372-.006c-.13 0-.34.049-.518.243-.178.194-.68.664-.68 1.619 0 .955.696 1.878.793 2.008.097.13 1.37 2.092 3.318 2.933.464.2.826.32 1.108.41.465.148.889.127 1.224.077.373-.056 1.147-.469 1.309-.922.162-.453.162-.842.113-.923-.049-.081-.178-.13-.372-.227z"/></svg>+91 82965 82762</a></li>
+          <li><a href="https://instagram.com/bornostitch" target="_blank" rel="noopener" aria-label="Instagram @bornostitch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".75"/></svg>@bornostitch</a></li></ul></div>
       </div>
       <div class="footer-word" aria-hidden="true">Borno&amp;Stitch</div>
       <div class="bottom"><span>© ${new Date().getFullYear()} Borno &amp; Stitch</span><span class="bn">শিকড়ের গল্প, আধুনিক পোশাকে।</span></div>
