@@ -48,7 +48,7 @@ const VIEWS = {
   fabric: "Fabric detail",
 };
 
-function garment(type, color, id, view = "front") {
+function garment(type, color, id, view = "front", eager = false) {
   const g = GARMENTS[type],
     [l, t, w, h] = g.box;
   const printOrigin = `${l + w / 2}% ${t + h / 2}%`;
@@ -56,30 +56,36 @@ function garment(type, color, id, view = "front") {
     view === "fabric"
       ? g.fabric
       : [view === "print" ? g.print : 1, printOrigin];
-  // white garments use the dark-ink file Dxxx-W.png, falling back to Dxxx.png if it does not exist
-  const src = id && `designs/${esc(id)}${color === "white" ? "-W" : ""}.png`;
-  const fallback =
-    color === "white"
-      ? ` onerror="this.onerror=null;this.src='designs/${esc(id)}.png'"`
-      : "";
+  // white garments use the dark-ink file Dxxx-W.webp, falling back to Dxxx.webp / .png if missing
+  const base = id && `designs/${esc(id)}`;
+  const src = base && `${base}${color === "white" ? "-W" : ""}.webp`;
+  const fallbacks = base
+    ? (color === "white"
+        ? [`${base}.webp`, `${base}-W.png`, `${base}.png`]
+        : [`${base}.png`])
+    : [];
+  const load = eager ? "eager" : "lazy";
+  const onErr = `const f=(this.dataset.fb||'').split(',').filter(Boolean);if(f.length){this.src=f.shift();this.dataset.fb=f.join(',');}else{this.onerror=null;}`;
+  // apply mask-image on load so offscreen lazy prints don't trigger eager downloads via CSS mask-image
+  const onLoad = `const s=this.nextElementSibling;if(s)s.style.webkitMaskImage=s.style.maskImage='url('+(this.currentSrc||this.src)+')'`;
   const print =
     src && view !== "fabric"
       ? `
       <div class="print" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%">
-        <img src="${src}" alt=""${fallback}>
-        <i class="ink" style="background-image:url(assets/garments/${type}-shade.webp);background-size:${1e4 / w}% ${1e4 / h}%;background-position:${(l / (100 - w)) * 100}% ${(t / (100 - h)) * 100}%;-webkit-mask-image:url(${src});mask-image:url(${src})"></i>
+        <img src="${src}" alt="" loading="${load}" decoding="async" data-fb="${fallbacks.join(",")}" onerror="${onErr}" onload="${onLoad}">
+        <i class="ink" style="background-image:url(assets/garments/${type}-shade.webp);background-size:${1e4 / w}% ${1e4 / h}%;background-position:${(l / (100 - w)) * 100}% ${(t / (100 - h)) * 100}%"></i>
       </div>`
       : "";
   return `<div class="mock" role="img" aria-label="${COLORS[color].name} ${TYPES[type]}${id ? " " + esc(id) : ""}, ${VIEWS[view].toLowerCase()}">
     <div class="zoom" style="--s:${scale};--ps:${g.print};transform-origin:${origin}">
-      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="lazy">${print}
+      <img class="base" src="assets/garments/${type}-${color}.webp" alt="" loading="${load}" decoding="async">${print}
     </div></div>`;
 }
 
 /* ---------- data ---------- */
 // shortcut: a static site cannot list a folder, so designs.json is the stock list; add one line per new Dxxx.png.
 const getJSON = (f) =>
-  fetch("designs/" + f, { cache: "no-store" }).then((r) => {
+  fetch("designs/" + f).then((r) => {
     if (!r.ok) throw new Error(f);
     return r.json();
   });
@@ -181,7 +187,7 @@ if (typeof document !== "undefined") {
     `
     <a class="sr-only" href="#main">Skip to content</a>
     <header class="site-header"><div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+      <a class="brand" href="index.html"><img src="assets/logo-sm.webp" alt="" width="40" height="40"><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
       <nav class="nav" id="nav" aria-label="Primary">${nav.map(([h, l, p]) => `<a href="${h}"${p === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
       <div class="head-actions">
         <button class="bag-btn" id="bagBtn" aria-label="Open bag">
@@ -196,7 +202,7 @@ if (typeof document !== "undefined") {
     `
     <footer class="site-footer"><div class="wrap">
       <div class="top">
-        <div><a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+        <div><a class="brand" href="index.html"><img src="assets/logo-sm.webp" alt="" width="40" height="40" loading="lazy"><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
           <p>Independent streetwear rooted in Bengali proverbs, expressive script and the heritage of Tripura.</p></div>
         <div><h4>Explore</h4><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
         <div><h4>Connect</h4><ul>
@@ -308,10 +314,11 @@ if (typeof document !== "undefined") {
         color,
         d.id,
         view,
+        true,
       );
       dlg.querySelectorAll(".view").forEach((b) => {
         b.innerHTML =
-          garment(d.type, color, d.id, b.dataset.view) +
+          garment(d.type, color, d.id, b.dataset.view, true) +
           `<span>${VIEWS[b.dataset.view]}</span>`;
         b.setAttribute("aria-checked", b.dataset.view === view);
       });
