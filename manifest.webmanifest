@@ -1,0 +1,25 @@
+{
+  "name": "Borno & Stitch",
+  "short_name": "Borno & Stitch",
+  "description": "Printed T-shirts and hoodies celebrating Bengali proverbs and the heritage and culture of Tripura.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F4EE",
+  "theme_color": "#F7F4EE",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

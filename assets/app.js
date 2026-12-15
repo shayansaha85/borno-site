@@ -487,6 +487,9 @@ if (typeof document !== "undefined") {
     };
   };
   renderBag();
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 }
 
 if (typeof module !== "undefined")
