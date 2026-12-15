@@ -6,7 +6,7 @@
   { "id": "D001", "name": "Life Is a Journey", "section": "proverbs", "type": "hoodie", "price": 699 },
   { "id": "D002", "name": "Too Clever Trap", "section": "proverbs", "type": "hoodie", "price": 399 },
   { "id": "D003", "name": "All Bark No Rain", "section": "proverbs", "type": "hoodie", "price": 399 },
-  { "id": "D004", "name": "Wings on My Pocket", "section": "cultural", "type": "hoodie", "price": 699 },
+  { "id": "D004", "name": "Wings on My Pocket", "section": "proverbs", "type": "hoodie", "price": 699 },
   { "id": "D005", "name": "Chakma", "section": "cultural", "type": "tshirt", "price": 699 },
   { "id": "D005", "name": "Chakma", "section": "cultural", "type": "hoodie", "price": 1099 },
 
