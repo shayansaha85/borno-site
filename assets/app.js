@@ -3,6 +3,23 @@
 const WHATSAPP = "918296582762";
 const TYPES = { tshirt: "T-Shirt", hoodie: "Hoodie" };
 const SIZES = ["S", "M", "L", "XL", "XXL"];
+// Garment measurements in inches: [chest, length, shoulder, sleeve]
+const SIZE_CHARTS = {
+  tshirt: {
+    S: [38, 26.5, 17.5, 8],
+    M: [40, 27.5, 18.5, 8.5],
+    L: [42, 28.5, 19.5, 9],
+    XL: [44, 29.5, 20.5, 9.5],
+    XXL: [46, 30.5, 21.5, 10],
+  },
+  hoodie: {
+    S: [40, 26.5, 18.5, 24],
+    M: [42, 27.5, 19.5, 24.5],
+    L: [44, 28.5, 20.5, 25],
+    XL: [46, 29.5, 21.5, 25.5],
+    XXL: [48, 30.5, 22.5, 26],
+  },
+};
 const COLORS = {
   black: { name: "Black", hex: "#1E1E20", dot: "⚫" },
   white: { name: "White", hex: "#F7F5F0", dot: "⚪" },
@@ -221,6 +238,8 @@ if (typeof document !== "undefined") {
 
     <dialog class="pd" id="pd" aria-label="Product"></dialog>
 
+    <dialog class="sc" id="sizeChart" aria-label="Size chart"></dialog>
+
     <dialog class="drawer" id="bag" aria-label="Your bag"><div class="drawer-inner">
       <div class="drawer-head"><h2 id="bagTitle">Your Bag</h2><button class="x-btn" data-close aria-label="Close">✕</button></div>
       <div class="drawer-body" id="bagBody"></div>
@@ -277,6 +296,78 @@ if (typeof document !== "undefined") {
       .forEach((el) => io.observe(el));
   observeReveal();
 
+  /* ---------- size chart dialog ---------- */
+  window.openSizeChart = (initialType = "tshirt", activeSize = "M", onPick) => {
+    const dlg = document.getElementById("sizeChart");
+    let chartType = SIZE_CHARTS[initialType] ? initialType : "tshirt",
+      unit = "in";
+    const fmt = (inches) =>
+      unit === "in" ? `${inches}"` : `${(inches * 2.54).toFixed(1)}`;
+    const renderChart = () => {
+      const rows = SIZE_CHARTS[chartType];
+      dlg.innerHTML = `
+        <div class="sc-head">
+          <div><span class="eyebrow">Fit &amp; Sizing</span><h3>Size Chart</h3></div>
+          <button class="x-btn" data-close aria-label="Close">✕</button>
+        </div>
+        <div class="sc-bar">
+          <div class="seg" role="group" aria-label="Garment">
+            <button type="button" data-sc-type="tshirt" aria-pressed="${chartType === "tshirt"}">T-Shirt</button>
+            <button type="button" data-sc-type="hoodie" aria-pressed="${chartType === "hoodie"}">Hoodie</button>
+          </div>
+          <div class="seg" role="group" aria-label="Unit">
+            <button type="button" data-sc-unit="in" aria-pressed="${unit === "in"}">Inches</button>
+            <button type="button" data-sc-unit="cm" aria-pressed="${unit === "cm"}">CM</button>
+          </div>
+        </div>
+        <div class="sc-table-wrap">
+          <table class="sc-table">
+            <thead><tr><th>Size</th><th>Chest (${unit})</th><th>Length (${unit})</th><th>Shoulder (${unit})</th><th>Sleeve (${unit})</th></tr></thead>
+            <tbody>${SIZES.map((s) => {
+              const [c, l, sh, sl] = rows[s];
+              return `<tr data-sc-size="${s}" aria-selected="${s === activeSize}"><td><b>${s}</b></td><td>${fmt(c)}</td><td>${fmt(l)}</td><td>${fmt(sh)}</td><td>${fmt(sl)}</td></tr>`;
+            }).join("")}</tbody>
+          </table>
+        </div>
+        <p class="sc-hint">Tap any row to select that size. Measurements are garment-flat tolerances of ±0.5" (1.3 cm).</p>
+        <div class="sc-guide">
+          <svg viewBox="0 0 180 170" fill="none" aria-hidden="true">
+            <path d="M58 24 38 34 16 62l20 14 14-16v84h80V60l14 16 20-14-22-28-20-10c-8 10-20 14-32 14s-24-4-32-14Z" stroke="#111" stroke-width="2" fill="#EFECE5"/>
+            <line x1="50" y1="74" x2="130" y2="74" stroke="#3B1F4B" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="66" y1="26" x2="66" y2="144" stroke="#5C493E" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="38" y1="34" x2="142" y2="34" stroke="#3B1F4B" stroke-width="1.6"/>
+            <line x1="142" y1="34" x2="164" y2="62" stroke="#5C493E" stroke-width="1.8"/>
+            <circle cx="90" cy="74" r="9" fill="#3B1F4B"/><text x="90" y="77.5" text-anchor="middle" fill="#F7F4EE" font-size="10" font-weight="700">A</text>
+            <circle cx="66" cy="108" r="9" fill="#5C493E"/><text x="66" y="111.5" text-anchor="middle" fill="#F7F4EE" font-size="10" font-weight="700">B</text>
+            <circle cx="90" cy="34" r="9" fill="#3B1F4B"/><text x="90" y="37.5" text-anchor="middle" fill="#F7F4EE" font-size="10" font-weight="700">C</text>
+            <circle cx="154" cy="48" r="9" fill="#5C493E"/><text x="154" y="51.5" text-anchor="middle" fill="#F7F4EE" font-size="10" font-weight="700">D</text>
+          </svg>
+          <dl class="sc-legend">
+            <div><dt>A · Chest</dt><dd>Around the fullest part, 1" below armhole.</dd></div>
+            <div><dt>B · Length</dt><dd>Highest shoulder point straight down to hem.</dd></div>
+            <div><dt>C · Shoulder</dt><dd>Across the upper back, seam to seam.</dd></div>
+            <div><dt>D · Sleeve</dt><dd>From outer shoulder seam to sleeve cuff.</dd></div>
+          </dl>
+        </div>
+        <p class="pd-note">Unisex relaxed fit · Pre-shrunk cotton. Size up for an oversized streetwear drape.</p>`;
+      dlg.querySelectorAll("[data-sc-type]").forEach(
+        (b) => (b.onclick = () => { chartType = b.dataset.scType; renderChart(); }),
+      );
+      dlg.querySelectorAll("[data-sc-unit]").forEach(
+        (b) => (b.onclick = () => { unit = b.dataset.scUnit; renderChart(); }),
+      );
+      dlg.querySelectorAll("[data-sc-size]").forEach(
+        (r) => (r.onclick = () => {
+          activeSize = r.dataset.scSize;
+          if (onPick) onPick(activeSize);
+          dlg.close();
+        }),
+      );
+    };
+    renderChart();
+    dlg.showModal();
+  };
+
   /* ---------- product dialog ---------- */
   window.openProduct = (d, initialColor) => {
     const dlg = document.getElementById("pd");
@@ -308,7 +399,7 @@ if (typeof document !== "undefined") {
                   `<button class="swatch" role="radio" data-color="${k}" aria-label="${c.name}" style="background:${c.hex}"></button>`,
               )
               .join("")}</div></div>
-          <div><div class="opt-label">Size <span>Unisex · relaxed fit</span></div>
+          <div><div class="opt-label">Size <span class="opt-side"><span>Unisex · relaxed fit</span><button type="button" class="chart-btn" id="openSizeChart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 6H3v12h18V6Z"/><path d="M7 6v4M11 6v3M15 6v4M19 6v3"/></svg>Size chart</button></span></div>
             <div class="sizes" role="radiogroup" aria-label="Size">${SIZES.map((s) => `<button class="size" role="radio" data-size="${s}">${s}</button>`).join("")}</div></div>
           <button class="btn block" id="pdAdd">Add to bag <span class="arr">→</span></button>
           <p class="pd-note">Printed to order. You confirm the order and delivery on WhatsApp.</p>
@@ -361,6 +452,11 @@ if (typeof document !== "undefined") {
           sync();
         }),
     );
+    dlg.querySelector("#openSizeChart").onclick = () =>
+      openSizeChart(d.type, size, (picked) => {
+        size = picked;
+        sync();
+      });
     dlg.querySelector("#pdAdd").onclick = () => {
       addToCart(d, color, size);
       dlg.close();
