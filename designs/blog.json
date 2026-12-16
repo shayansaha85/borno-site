@@ -1,38 +1,131 @@
 [
   {
-    "slug": "why-proverbs",
-    "title": "Why we print proverbs",
-    "date": "2026-12-01",
-    "tag": "Proverbs",
-    "excerpt": "Bengali proverbs say in six words what an essay takes a page to say. That economy is exactly what a T-shirt needs.",
+    "slug": "how-custom-tshirts-create-impact-for-organizations",
+    "title": "The Quiet Power of a Shared Shirt",
+    "subtitle": "Why thoughtful custom T-shirts turn scattered teams, campuses, and communities into unmistakable cultures—and why most merch fails before the first wash.",
+    "date": "2026-12-16",
+    "tag": "Organizations",
+    "readTime": "6 min read",
+    "cover": "assets/blog/org-cover.jpg",
+    "coverAlt": "Four team members around an oak studio table wearing minimal heavyweight cotton T-shirts in cream, plum, and charcoal.",
+    "coverCaption": "When custom apparel is designed with restraint, people reach for it on weekends—not just on offsite mornings.",
+    "excerpt": "Most branded T-shirts end up as sleepwear within a month. Yet the right shirt does what slide decks never can: it turns an organization into something people are proud to wear in public.",
     "body": [
-      "A proverb is the oldest kind of meme. It survives because it is short, sharp and true enough to repeat at the dinner table.",
-      "When we set a proverb in type, we treat it like a headline: one idea, no decoration that does not earn its place. The letterforms of Bangla carry so much rhythm on their own that the job is mostly getting out of the way.",
-      "Every proverb design starts as a sketch on paper, moves to vector, and is test-printed on all five fabric colours before it reaches the catalogue."
-    ]
+      "Walk into almost any college fest, startup offsite, or non-profit drive and you can read the health of the organization in the first thirty seconds—simply by looking at what people are wearing. Sometimes a team arrives in stiff, papery T-shirts stamped with a bloated logo and three lines of fine print. Nobody smiles in them. By Monday, half of those shirts are folded into the bottom drawer, never to see daylight again.",
+      "Then there is the rare other kind. You spot someone wearing it at a railway station two years after the conference ended, or at a coffee shop on a Sunday afternoon. Nothing about it screams promotional giveaway. It fits well, the cloth has substance, and the graphic says just enough to invite a question: \"Where is that from?\" That single question is where custom apparel stops being an expense and starts becoming cultural infrastructure.",
+      {
+        "type": "h2",
+        "text": "Belonging before a word is spoken"
+      },
+      "Organizations spend enormous energy writing mission statements and onboarding decks, yet overlook the fastest social cue human beings read: shared dress. When a new intern, a senior engineer, and a founder put on the same heavyweight cotton tee on retreat morning, hierarchy softens instantly. Nobody has to explain who belongs in the room.",
+      "In psychology, this is sometimes called enclothed cognition—the quiet shift in posture and confidence that happens when what you wear carries meaning. For student clubs, volunteer collectives, and young companies, a well-made team shirt creates instant legibility in crowded spaces and builds a subtle, steady pride from the inside out.",
+      {
+        "type": "quote",
+        "text": "People do not wear advertisements for someone else's brand. They wear stories they are proud to explain."
+      },
+      {
+        "type": "h2",
+        "text": "The billboard test: why restraint travels farther"
+      },
+      "The fatal mistake in most organizational merchandise is treating the chest like rented billboard space—giant logos, website URLs, QR codes, and a wall of sponsor boxes. That works for a single afternoon if people are required to wear it. It fails completely for the next three hundred and sixty-four days.",
+      "When an organization designs a shirt the way an independent clothing label would—a crisp pocket mark, a sharp line of regional script, an illustration rooted in the city or cause, or a date stamp only insiders understand—something flips. The wearer becomes an ambassador by choice rather than obligation. Every time that shirt walks into a metro car, a campus courtyard, or a co-working space, it carries the organization's identity without begging for attention.",
+      {
+        "type": "img",
+        "src": "assets/blog/org-craft.jpg",
+        "alt": "Stacks of heavyweight combed-cotton T-shirts and hoodies in black, cream, navy, deep plum, and maroon inside a print workshop.",
+        "caption": "Fabric weight and dye depth are silent signals: heavyweight combed cotton in muted, wearable shades ages gracefully instead of warping after two washes."
+      },
+      {
+        "type": "h2",
+        "text": "Fabric weight is a signal of respect"
+      },
+      "Every detail of a custom garment tells the recipient what you think of their time. Thin, boxy 160 GSM blanks with plasticky transfers communicate one clear message: this order was optimized for the lowest invoice. Heavyweight combed cotton, clean neck ribbing, and breathable water-based or well-cured prints communicate the opposite—permanence, care, and respect.",
+      "Colour selection matters just as much. Rather than forcing an entire team into neon shades pulled straight from a brand guideline PDF, the smartest organizations anchor around timeless tones—charcoal black, warm off-white, deep navy, plum, or maroon—and let the artwork carry the brand's signature accent. When a garment earns a spot in someone's regular rotation, your cost-per-impression drops close to zero while goodwill compounds.",
+      {
+        "type": "img",
+        "src": "assets/blog/org-event.jpg",
+        "alt": "Six event organizers and volunteers laughing outdoors at golden hour wearing coordinated navy and cream custom crew-neck T-shirts.",
+        "caption": "From university fests to annual team summits, coordinated apparel turns a logistics crew into a visible, approachable presence."
+      },
+      {
+        "type": "h2",
+        "text": "Turning moments into shared memory"
+      },
+      "For distributed teams who meet only once or twice a year, or student committees pulling all-nighters before a cultural festival, a custom shirt becomes a physical timestamp. Long after the Slack channels archive and the stage lights come down, the fabric holds the memory of who built what together.",
+      "That matters even more for community initiatives, alumni networks, and social enterprises. Giving supporters or donors a wearable piece of real craft creates a lasting bond—and often sparks conversations that bring the next member, partner, or volunteer through the door.",
+      {
+        "type": "note",
+        "label": "Five rules before your next team run",
+        "text": "1) Keep the palette wearable (black, cream, navy, plum, or maroon). 2) Shrink the logo or swap it for an idea worth wearing. 3) Choose heavier combed cotton so the collar holds its shape. 4) Offer honest sizing across S–XXL. 5) Test-print one piece before running fifty."
+      },
+      "At Borno & Stitch, every organization and bulk run starts with the same standards as our flagship drops: rich five-colour blanks, sharp print registration, and artwork rooted in culture rather than cliché. Whether you are outfitting twenty studio teammates or five hundred festival volunteers, make a shirt they will reach for long after the event ends."
+    ],
+    "cta": {
+      "label": "Plan a custom bulk order",
+      "href": "index.html#bulk"
+    }
   },
   {
-    "slug": "neermahal-in-line",
-    "title": "Neermahal, in a single line",
-    "date": "2026-11-18",
-    "tag": "Heritage",
-    "excerpt": "How we reduced a palace floating on Rudrasagar Lake to a print that still reads from across the street.",
+    "slug": "tripura-history-royal-stone-and-living-culture",
+    "title": "Stone, Lake, and Loom: The Living Story of Tripura",
+    "subtitle": "From colossal rock-cut deities in mossy ravines and a palace floating on Rudrasagar to the handwoven Risa and rhythms of the hills—a journey through Tripura's deep history.",
+    "date": "2026-12-10",
+    "tag": "Tripura Heritage",
+    "readTime": "7 min read",
+    "cover": "assets/blog/tripura-cover.jpg",
+    "coverAlt": "Neermahal water palace in white and terracotta-red floating calmly on Rudrasagar Lake at golden hour in Tripura.",
+    "coverCaption": "Neermahal on Rudrasagar Lake—built in the 1930s by Maharaja Bir Bikram Kishore Manikya so the palace appears to rest on its own reflection.",
+    "excerpt": "Tucked into India's northeast, Tripura holds centuries of royal chronicles, ancient syncretic stone valleys, and nineteen indigenous traditions that refuse to live only in textbooks.",
     "body": [
-      "Neermahal was built in 1930 as the summer palace of Maharaja Bir Bikram Kishore Manikya. It sits in the middle of Rudrasagar Lake, so half of what you see is its reflection.",
-      "That reflection became the design: the palace drawn once, mirrored below a thin waterline. Nothing else.",
-      "It is printed full-front, which is why it sits in our top print tier."
-    ]
-  },
-  {
-    "slug": "caring-for-your-print",
-    "title": "Caring for your print",
-    "date": "2026-11-02",
-    "tag": "Care",
-    "excerpt": "Inside out, cold wash, no tumble dry. Three habits that keep a print sharp for years.",
-    "body": [
-      "Turn the garment inside out before washing. It keeps the print from rubbing against everything else in the drum.",
-      "Wash cold and skip the dryer. Heat is what cracks a print, not age.",
-      "Never iron directly on the design. If you must, iron inside out on low."
-    ]
+      "Look at a map of northeast India and Tripura appears almost like an emerald peninsula—bordered on three sides by Bangladesh, folded into parallel hill ranges, bamboo valleys, and quiet rivers. Yet this compact landscape carries one of the longest unbroken cultural memories in the region: a synthesis of royal Manikya patronage, ancient Buddhist and Shaivite sanctuaries, and nineteen distinct indigenous communities whose looms, dances, and festivals remain vividly alive.",
+      "Too often, stories from the northeast are compressed into a postcard caption. To understand Tripura properly is to walk slowly from forest stone to palace courtyard, and from courtyard to village loom.",
+      {
+        "type": "h2",
+        "text": "Unakoti and Pilak: where the hills remember"
+      },
+      "Long before modern borders were drawn, Tripura's forested gorges were sacred crossroads. Nowhere is that antiquity more startling than at Unakoti in the north—a name that literally translates to \"one less than a crore.\" Carved straight into the vertical rock faces of the Raghunandan hills between roughly the seventh and ninth centuries, monumental Shaivite bas-reliefs emerge out of moss, fern, and waterfall spray.",
+      "Towering figures like the thirty-foot Unakotiswara Kal Bhairava face the bamboo canopy with calm authority, surrounded by intricate stone icons of Ganesha, Durga, and Nandi. It feels less like an outdoor museum and more like the earth itself was sculpted and left to breathe.",
+      {
+        "type": "img",
+        "src": "assets/blog/tripura-unakoti.jpg",
+        "alt": "Monumental ancient stone bas-relief carvings etched into a mossy cliff face in a lush tropical Tripura ravine under morning sunbeams.",
+        "caption": "Ancient rock-cut reliefs in Tripura's forested ravines remind visitors how deeply sacred art and landscape are intertwined here."
+      },
+      "Further south at Pilak, archaeologists uncovered an equally remarkable chapter from the eighth to twelfth centuries: terracotta plaques and sandstone sculptures where Buddhist deities like Avalokiteshvara and Bodhisattvas stand alongside Hindu icons of Surya and Narasimha. Pilak reveals a Tripura deeply connected to wider Bengal and Arakan artistic currents—an open, syncretic valley long before the word pluralism became fashionable.",
+      {
+        "type": "h2",
+        "text": "The Manikya dynasty, Tagore, and twin palaces"
+      },
+      "For centuries, the Manikya rulers chronicled their lineage in the Rajmala, one of the oldest surviving royal verse histories of eastern India. By the late nineteenth and early twentieth centuries, Agartala had blossomed into a remarkable centre of architecture, music, and literature.",
+      "After the devastating earthquake of 1897, Maharaja Radha Kishore Manikya commissioned Ujjayanta Palace—completed in 1901 with gleaming white Indo-Saracenic domes, airy verandahs, and formal water gardens. It was Rabindranath Tagore who suggested the name Ujjayanta. Tagore shared a deep, lifelong friendship with four successive Manikya kings, drawing patronage and quiet refuge from Tripura's hills while shaping modern Bengali letters.",
+      {
+        "type": "quote",
+        "text": "Between Ujjayanta's white domes and Neermahal's mirror on Rudrasagar, Tripura built architecture that converses with sky and water."
+      },
+      "Three decades later, Maharaja Bir Bikram Kishore Manikya—the architect of modern Tripura—looked out across Rudrasagar Lake near Melaghar and imagined a summer palace resting on water itself. Built in the 1930s, Neermahal blends Rajput chhatris, Mughal arches, and Bengali sensitivity into red-and-white pavilions reachable by boat. At dawn, when mist sits low over Rudrasagar, the palace and its reflection become one continuous silhouette.",
+      {
+        "type": "img",
+        "src": "assets/blog/tripura-weave.jpg",
+        "alt": "An artisan's hands weaving a traditional Tripuri Risa textile in crimson, indigo, ivory, and gold geometric patterns on a bamboo backstrap loom.",
+        "caption": "The GI-tagged Risa: handwoven on a backstrap loom, carrying clan motifs, ceremony, and generational memory in every weft thread."
+      },
+      {
+        "type": "h2",
+        "text": "Risa, Hojagiri, and the rhythm of nineteen communities"
+      },
+      "Royal stone is only half of Tripura's story. The living heartbeat belongs to its nineteen indigenous communities—Tripuri, Jamatia, Reang, Chakma, Halam, Noatia, Lushai, and others—speaking Kokborok and distinct tongues alongside Bengali. Their craft is not locked behind glass; it is woven, sung, and danced every season.",
+      "Central to that heritage is the Risa, the handwoven chest-cloth and ceremonial wrap recently honoured with a Geographical Indication tag. Woven patiently on bamboo backstrap looms in bold bands of crimson, indigo, ivory, and ochre, a Risa is more than textile: it marks rites of passage, welcomes honoured guests, and encodes geometric motifs passed down from mother to daughter.",
+      "Around those weaves move the seasonal rhythms of the land. In April, Garia Puja brings communities together around bamboo emblems, drums, and folk dances to bless the harvest and livestock. Reang performers astound audiences with Hojagiri—balancing earthen pitchers and brass plates with serene poise while moving gracefully to bamboo flute and kham percussion. In July, Kharchi Puja gathers tens of thousands in Old Agartala to honour the fourteen guardian deities, the Chaturdasha Devata, in an unbroken thread connecting ancient worship to the present.",
+      {
+        "type": "note",
+        "label": "Wear your roots",
+        "text": "In our My Tripura collection, places like Neermahal, Unakoti, Pilak, and Ujjayanta—alongside Tripuri, Jamatia, Reang, and Chakma cultural motifs—are illustrated to live on heavyweight everyday cotton, keeping heritage visible wherever you walk."
+      },
+      "History survives best when the next generation feels a personal claim to it. Whether it lives in the geometry of a backstrap loom, the echo of a Kokborok song, or a crisp illustration carried on a T-shirt far from Agartala, Tripura's story was never meant to sit quietly on a shelf. It was meant to move."
+    ],
+    "cta": {
+      "label": "Explore the My Tripura collection",
+      "href": "catalogue.html?c=tripura"
+    }
   }
 ]

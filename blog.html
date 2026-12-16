@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Bangla&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Bangla&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body data-page="blog">
 <main id="main">
@@ -20,7 +20,7 @@
     <div class="wrap">
       <span class="eyebrow">The Journal</span>
       <h1 class="h-display" style="margin-top:1.2rem">Stories behind<br>the stitch.</h1>
-      <p class="lede">Notes on the proverbs, places and printing that go into every piece.</p>
+      <p class="lede">Long-form notes on organizational culture, custom apparel craft, and the living heritage of Tripura.</p>
     </div>
   </section>
   <div class="wrap" id="blog"></div>
@@ -30,17 +30,35 @@
   const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
   let posts = [];
 
+  const renderBlock = (b) => {
+    if (typeof b === 'string') return `<p>${esc(b)}</p>`;
+    if (b.type === 'h2') return `<h2>${esc(b.text)}</h2>`;
+    if (b.type === 'quote') return `<blockquote>${esc(b.text)}</blockquote>`;
+    if (b.type === 'img') return `<figure class="art-fig"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy" decoding="async">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+    if (b.type === 'note') return `<aside class="art-note">${b.label ? `<b>${esc(b.label)}</b>` : ''}<p>${esc(b.text)}</p></aside>`;
+    return '';
+  };
+
   function render() {
-    const post = posts.find((p) => '#' + p.slug === location.hash);
+    const idx = posts.findIndex((p) => '#' + p.slug === location.hash);
+    const post = posts[idx];
     head.hidden = !!post;
     if (post) {
+      const next = posts.length > 1 ? posts[(idx + 1) % posts.length] : null;
+      const cta = post.cta || { label: 'Shop the catalogue', href: 'catalogue.html' };
       document.title = post.title + ' — Borno & Stitch';
       blog.innerHTML = `<article class="article">
         <a class="back-link" href="#">← All stories</a>
-        <div class="post-card" style="padding:0;border:0"><div class="meta"><b>${esc(post.tag || '')}</b><span>${fmt(post.date)}</span></div></div>
+        <div class="art-meta"><b>${esc(post.tag || '')}</b><span>${fmt(post.date)}</span>${post.readTime ? `<span>${esc(post.readTime)}</span>` : ''}</div>
         <h1>${esc(post.title)}</h1>
-        ${(post.body || []).map((p) => `<p>${esc(p)}</p>`).join('')}
-        <a class="btn ghost" href="catalogue.html" style="margin-top:1.6rem">Shop the catalogue <span class="arr">→</span></a>
+        ${post.subtitle ? `<p class="art-sub">${esc(post.subtitle)}</p>` : ''}
+        ${post.cover ? `<figure class="art-cover"><img src="${esc(post.cover)}" alt="${esc(post.coverAlt || post.title)}" decoding="async">${post.coverCaption ? `<figcaption>${esc(post.coverCaption)}</figcaption>` : ''}</figure>` : ''}
+        <div class="art-body">${(post.body || []).map(renderBlock).join('')}</div>
+        <div class="art-foot">
+          <a class="btn" href="${esc(cta.href)}">${esc(cta.label)} <span class="arr">→</span></a>
+          <a class="btn ghost" href="catalogue.html">Browse catalogue</a>
+        </div>
+        ${next ? `<a class="art-next" href="#${esc(next.slug)}"><small>Next story</small><strong>${esc(next.title)} →</strong></a>` : ''}
       </article>`;
       scrollTo(0, 0);
       return;
@@ -48,7 +66,8 @@
     document.title = 'Blog — Borno & Stitch';
     blog.innerHTML = posts.length ? `<div class="posts">${posts.map((p) => `
       <a class="post-card reveal" href="#${esc(p.slug)}">
-        <div class="meta"><b>${esc(p.tag || '')}</b><span>${fmt(p.date)}</span></div>
+        ${p.cover ? `<div class="post-img"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" loading="lazy" decoding="async"></div>` : ''}
+        <div class="meta"><b>${esc(p.tag || '')}</b><span>${fmt(p.date)}</span>${p.readTime ? `<span>${esc(p.readTime)}</span>` : ''}</div>
         <h2>${esc(p.title)}</h2><p>${esc(p.excerpt || '')}</p><span class="go">Read story →</span>
       </a>`).join('')}</div>` : '<p class="empty">No stories yet.</p>';
     observeReveal();
