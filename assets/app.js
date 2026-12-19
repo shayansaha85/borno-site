@@ -204,12 +204,15 @@ if (typeof document !== "undefined") {
     ["blog.html", "Blog", "blog"],
   ];
 
+  const santaHat = `<svg class="santa-hat" viewBox="0 0 36 28" aria-hidden="true"><path d="M7 18C9 7 18 3 27 8c3 2 5 6 5 9l-3 1c-2-5-5-6-9-4l-13 4Z" fill="#B91C2E"/><path d="M12 13c3-5 8-7 13-5" fill="none" stroke="#EA6B78" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="16" width="21" height="5.5" rx="2.75" transform="rotate(-6 14.5 18.75)" fill="#FAF8F4" stroke="#E2D9CA" stroke-width="1"/><circle cx="31.5" cy="18" r="3.4" fill="#FAF8F4" stroke="#E2D9CA" stroke-width="1"/></svg>`;
+  const lights = `<div class="xmas-lights" aria-hidden="true">${"<i></i>".repeat(12)}</div>`;
+
   document.body.insertAdjacentHTML(
     "afterbegin",
     `
     <a class="sr-only" href="#main">Skip to content</a>
-    <header class="site-header"><div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo-sm.webp" alt="" width="40" height="40"><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+    <header class="site-header">${lights}<div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo-sm.webp" alt="" width="40" height="40">${santaHat}</span><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
       <nav class="nav" id="nav" aria-label="Primary">${nav.map(([h, l, p]) => `<a href="${h}"${p === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
       <div class="head-actions">
         <button class="bag-btn" id="bagBtn" aria-label="Open bag">
@@ -224,7 +227,7 @@ if (typeof document !== "undefined") {
     `
     <footer class="site-footer"><div class="wrap">
       <div class="top">
-        <div><a class="brand" href="index.html"><img src="assets/logo-sm.webp" alt="" width="40" height="40" loading="lazy"><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
+        <div><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo-sm.webp" alt="" width="40" height="40" loading="lazy">${santaHat}</span><span><b>Borno &amp; Stitch</b><small>Wear Your Roots</small></span></a>
           <p>Independent streetwear rooted in Bengali proverbs, expressive script and the heritage of Tripura.</p></div>
         <div><h4>Explore</h4><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
         <div><h4>Connect</h4><ul>
@@ -233,7 +236,7 @@ if (typeof document !== "undefined") {
           <li><a href="https://instagram.com/bornostitch" target="_blank" rel="noopener" aria-label="Instagram @bornostitch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".75"/></svg>@bornostitch</a></li></ul></div>
       </div>
       <div class="footer-word" aria-hidden="true">Borno&amp;Stitch</div>
-      <div class="bottom"><span>© ${new Date().getFullYear()} Borno &amp; Stitch</span><span class="bn">শিকড়ের গল্প, আধুনিক পোশাকে।</span></div>
+      <div class="bottom"><span>© ${new Date().getFullYear()} Borno &amp; Stitch · ❄ Merry Christmas</span><span class="bn">শিকড়ের গল্প, আধুনিক পোশাকে।</span></div>
     </div></footer>
 
     <dialog class="pd" id="pd" aria-label="Product"></dialog>
@@ -490,13 +493,13 @@ if (typeof document !== "undefined") {
       step === "checkout" ? "Checkout" : "Your Bag";
 
     if (step === "done") {
-      body.innerHTML = `<div class="done"><span class="bn-serif" style="font-size:2.6rem;color:var(--plum)">ধন্যবাদ</span>
-        <b>Order sent to WhatsApp</b><p class="pd-note">Hit send in WhatsApp and we will confirm your order and delivery there.</p></div>`;
+      body.innerHTML = `<div class="done"><span class="bn-serif" style="font-size:2.6rem;color:var(--xmas-red)">ধন্যবাদ</span>
+        <b>Merry Christmas — Order sent to WhatsApp</b><p class="pd-note">Hit send in WhatsApp and we will confirm your order and delivery there.</p></div>`;
       foot.innerHTML = `<button class="btn block" data-close>Keep browsing</button>`;
       return;
     }
     if (!cart.length) {
-      body.innerHTML = `<div class="bag-empty"><span class="bn-serif">খালি</span>Your bag is empty.</div>`;
+      body.innerHTML = `<div class="bag-empty"><span class="bn-serif">খালি</span>Season's greetings — your bag is empty.</div>`;
       foot.innerHTML = `<a class="btn block" href="catalogue.html">Browse the catalogue <span class="arr">→</span></a>`;
       return;
     }
@@ -597,6 +600,19 @@ if (typeof document !== "undefined") {
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+
+  /* festive ambient magic sparkles & snow crystals on hero, page headers, and closer */
+  const starSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4Z"/></svg>`;
+  const flakeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg>`;
+  document.querySelectorAll(".hero, .page-head, .closer").forEach((sec) => {
+    const layer = document.createElement("div");
+    layer.className = "magic-shines";
+    layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML =
+      Array.from({ length: 6 }, (_, i) => `<span class="magic-star s${i + 1}">${starSvg}</span>`).join("") +
+      Array.from({ length: 3 }, (_, i) => `<span class="magic-flake f${i + 1}">${flakeSvg}</span>`).join("");
+    sec.appendChild(layer);
+  });
 }
 
 if (typeof module !== "undefined")
