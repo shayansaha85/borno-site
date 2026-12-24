@@ -25,16 +25,16 @@
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Bangla&display=swap"
     /></noscript>
     <link rel="preload" as="fetch" href="designs/designs.json" crossorigin />
-    <link rel="stylesheet" href="assets/style.css?v=14" />
+    <link rel="stylesheet" href="assets/style.css?v=15" />
   </head>
   <body data-page="home">
     <main id="main">
       <section class="hero">
-        <div class="hero-offer" role="region" aria-label="New Year Offer">
+        <div class="hero-offer" role="region" aria-label="Christmas Sale">
           <div class="wrap">
-            <span class="offer-tag">❄ New Year Offer · Coming Soon</span>
+            <span class="offer-tag">🎄 Christmas Sale is Live</span>
             <p class="offer-copy">
-              <strong>Flat 20% off every T-shirt &amp; hoodie</strong> · Dec 25 – Dec 31. Ring in the New Year wearing your roots.
+              <strong>Flat 20% off every T-shirt &amp; hoodie</strong> · Celebrate the season wearing your roots.
             </p>
             <a class="offer-link" href="catalogue.html">Explore the collection →</a>
           </div>
@@ -66,9 +66,9 @@
               <a class="btn ghost" href="#story">Our story</a>
             </div>
             <div class="hero-meta">
-              <div><b id="minTeePrice">₹399</b><span>Tees from</span></div>
+              <div><b id="minTeePrice">₹319</b><span>Tees from</span></div>
               <div>
-                <b id="minHoodiePrice">₹699</b><span>Hoodies from</span>
+                <b id="minHoodiePrice">₹559</b><span>Hoodies from</span>
               </div>
               <div><b>5</b><span>Fabric colours</span></div>
             </div>
@@ -392,7 +392,7 @@
         </div>
       </section>
     </main>
-    <script src="assets/app.js?v=9"></script>
+    <script src="assets/app.js?v=10"></script>
     <script>
       const proverbs = [
         "অতি চালাকের গলায় দড়ি",
@@ -422,17 +422,18 @@
           );
           statDesigns.textContent = designs.length;
           const minBy = (t) => {
-            const ps = designs.filter((d) => d.type === t).map(priceOf);
+            const ps = designs.filter((d) => d.type === t).map(saleOf);
             return ps.length ? inr(Math.min(...ps)) : null;
           };
           if (minBy("tshirt")) minTeePrice.textContent = minBy("tshirt");
+          if (minBy("hoodie")) minHoodiePrice.textContent = minBy("hoodie");
           const tees = designs.filter((d) => d.type === "tshirt"),
             hoods = designs.filter((d) => d.type === "hoodie");
           const setHero = ([art, name, price], d, col, eager = false) => {
             if (!d) return;
             art.innerHTML = garment(d.type, col, d.id, "front", eager);
             name.textContent = titleOf(d);
-            price.textContent = inr(priceOf(d));
+            price.innerHTML = priceTag(d);
           };
           const pick = (arr, exclude) => {
             const pool = arr.filter((x) => !exclude.includes(x));

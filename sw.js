@@ -1,5 +1,5 @@
 // ponytail: cache-first versioned assets, stale-while-revalidate images/fonts, network-first HTML/JSON
-const CACHE = "bs-v14";
+const CACHE = "bs-v15";
 const IMMUTABLE = /\.(?:webp|png|jpg|jpeg|svg|woff2)$/i;
 
 self.addEventListener("install", () => self.skipWaiting());

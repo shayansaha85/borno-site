@@ -1,7 +1,7 @@
 // Run: node --test tests/order.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { orderMessage, orderRef, waLink, priceOf, titleOf, cartTotal } = require('../assets/app.js');
+const { orderMessage, orderRef, waLink, priceOf, saleOf, titleOf, cartTotal } = require('../assets/app.js');
 const designs = require('../designs/designs.json');
 
 test('every design has id, valid section, type and explicit price (no tier)', () => {
@@ -38,4 +38,9 @@ test('order message carries serial, type, colour, size and customer details', ()
   assert.doesNotMatch(msg, /✉️|Near/); // blank optionals are omitted
   assert.match(orderRef(new Date('2026-12-14')), /^BS-261214-[A-Z0-9]{4}$/);
   assert.ok(waLink(msg).startsWith('https://wa.me/918296582762?text='));
+});
+
+test('saleOf applies the 20% Christmas discount, rounded to whole rupees', () => {
+  assert.strictEqual(saleOf({ price: 399 }), 319);
+  assert.strictEqual(saleOf({ price: 1599 }), 1279);
 });

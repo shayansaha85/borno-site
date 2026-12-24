@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Bangla&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Tiro+Bangla&display=swap"></noscript>
   <link rel="preload" as="fetch" href="designs/designs.json" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body data-page="catalogue">
 <main id="main">
@@ -51,7 +51,7 @@
     <div class="grid" id="grid"></div>
   </div>
 </main>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=10"></script>
 <script>
   // state lives in the URL so home-page links (?c=heritage) and back/forward work
   const params = new URLSearchParams(location.search);
@@ -81,7 +81,7 @@
           ${garment(d.type, cardColor(d, i), d.id, 'front', i < 4)}
           <div class="dots">${Object.values(COLORS).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</div></div>
         <div class="info"><div><h3>${esc(titleOf(d))}</h3>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ''}</div>
-          <span class="price">${inr(priceOf(d))}</span></div>
+          <span class="price">${priceTag(d)}</span></div>
       </button>`).join('')
       : `<div class="empty">No designs match. <button class="chip" onclick="reset()">Clear filters</button></div>`;
 

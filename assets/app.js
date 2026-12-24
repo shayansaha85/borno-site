@@ -41,9 +41,13 @@ const SECTIONS = {
 };
 
 const priceOf = (d) => Number(d.price) || 0;
+const SALE_OFF = 0.2; // Christmas sale: 20% off everything
+const saleOf = (d) => Math.round(priceOf(d) * (1 - SALE_OFF));
 const titleOf = (d) =>
   d.name || `${SECTIONS[d.section] || ""} ${TYPES[d.type] || d.id}`.trim();
 const inr = (n) => "₹" + n.toLocaleString("en-IN");
+const priceTag = (d) =>
+  `<s aria-label="was">${inr(priceOf(d))}</s> <b>${inr(saleOf(d))}</b> <span class="off">20% off</span>`;
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -140,7 +144,7 @@ function addToCart(d, color, size) {
       type: d.type,
       color,
       size,
-      price: priceOf(d),
+      price: saleOf(d),
       qty: 1,
     });
   saveCart();
@@ -392,7 +396,7 @@ if (typeof document !== "undefined") {
         <div class="pd-body">
           <div><span class="eyebrow">${esc(collectionOf(d))}</span>
             <h2>${esc(titleOf(d))}</h2>${d.bn ? `<div class="bn">${esc(d.bn)}</div>` : ""}</div>
-          <div class="pd-price">${inr(priceOf(d))}<small>${TYPES[d.type]} · ${SECTIONS[d.section]}</small></div>
+          <div class="pd-price">${priceTag(d)}<small>${TYPES[d.type]} · ${SECTIONS[d.section]}</small></div>
           <div><div class="opt-label">Colour <span id="pdColor"></span></div>
             <div class="swatches" role="radiogroup" aria-label="Colour">${Object.entries(
               COLORS,
@@ -621,6 +625,7 @@ if (typeof module !== "undefined")
     orderRef,
     waLink,
     priceOf,
+    saleOf,
     titleOf,
     cartTotal,
   };
