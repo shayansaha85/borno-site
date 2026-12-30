@@ -197,11 +197,11 @@ button { cursor: pointer; }
 .mock .zoom { position: absolute; inset: 0; transform: scale(var(--s, 1)); transition: transform .8s var(--ease); }
 .mock .base { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(40, 30, 20, .2)); }
 .mock .print { position: absolute; display: grid; place-items: center; }
-.mock .print img { width: 100%; height: 100%; object-fit: contain; opacity: .95; }
+.mock .print img { width: 100%; height: 100%; object-fit: contain; object-position: top; opacity: .95; }
 /* the garment's own fold shading, multiplied over the ink only, so the print sits in the cloth */
 .mock .ink {
   position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .7;
-  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-position: top; mask-position: top;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 
@@ -242,7 +242,7 @@ button { cursor: pointer; }
 }
 .offer-link:hover { color: #fff; border-color: #fff; }
 .hero > .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; min-height: calc(100svh - 118px); padding: 2.6rem 0 3.6rem; }
-.xmas-ornaments { position: absolute; top: 44px; right: 2.5rem; display: flex; gap: 1rem; pointer-events: none; z-index: 3; }
+.xmas-ornaments { position: absolute; right: 2.5rem; display: flex; gap: 1rem; pointer-events: none; z-index: 3; }
 .orn { transform-origin: top center; filter: drop-shadow(0 6px 10px rgba(17,17,17,.14)); animation: sway 4.8s ease-in-out infinite; }
 .orn.o1 { width: 34px; height: auto; }
 .orn.o2 { width: 28px; height: auto; animation-delay: -2.1s; animation-duration: 5.6s; }
@@ -310,6 +310,53 @@ button { cursor: pointer; }
   .stage .card .cap span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .stage .stamp { width: 82px; height: 82px; right: 2%; top: 0; font-size: 1.15rem; }
   .stage .stamp small { font-size: 7px; letter-spacing: .14em; margin-bottom: 2px; }
+}
+
+/* new arrivals: garments slide in along a rail. One warm lamp, upper left, so every shadow falls down and right */
+.arrivals {
+  --w: clamp(140px, 15vw, 205px); --shade: 58, 38, 18;
+  position: relative; z-index: 2; overflow: hidden; border-bottom: 1px solid var(--line);
+  background: radial-gradient(90% 150% at 34% -10%, #FBF3E2 0%, #EADCC3 45%, #CDB994 100%);
+}
+.arrivals .wrap { display: grid; grid-template-columns: minmax(250px, 1fr) calc(var(--w) * 4); gap: 2.5rem; align-items: center; }
+.arrivals-copy { padding: 1.8rem 0; }
+.arrivals h2 { margin: 0; font: 700 clamp(2rem, 3.6vw, 3.1rem)/1.02 var(--display); letter-spacing: -.035em; }
+.arrivals h2 .line { display: block; overflow: hidden; padding-bottom: .08em; }
+.arrivals h2 .line > span { display: inline-block; animation: rise 1s var(--ease) .2s both; }
+.arrivals h2 .line + .line > span { animation-delay: .3s; }
+.arrivals p { margin: .7rem 0 1.3rem; max-width: 30ch; line-height: 1.5; color: var(--earth); }
+.rail { position: relative; display: flex; padding: 34px 0 26px; }
+.rail::before, .rail::after { content: ""; position: absolute; left: -22px; right: -50vw; height: 11px; border-radius: 6px 0 0 6px; }
+.rail::before { top: 50px; background: rgba(var(--shade), .42); filter: blur(6px); transform: translateX(14px); }
+.rail::after { top: 28px; background: linear-gradient(#6E6A66, #F4F1EC 24%, #A9A49E 46%, #4A4643 82%, #77706A); box-shadow: 0 2px 2px rgba(var(--shade), .3); }
+.hung { position: relative; z-index: 1; flex: none; width: var(--w); animation: railIn 1.7s cubic-bezier(.16, .75, .3, 1) calc(.35s + var(--i) * .16s) both; }
+.swing {
+  position: relative; display: flow-root; transform-origin: 50% 0;
+  filter: drop-shadow(2px 3px 2px rgba(var(--shade), .38)) drop-shadow(13px 17px 11px rgba(var(--shade), .34));
+  animation: railSwing 3.2s ease-in-out calc(.35s + var(--i) * .16s) both;
+}
+.hung [data-art] { display: block; position: relative; margin-top: calc(var(--neck) * -1 + 28px); }
+.hung.tshirt { --neck: calc(var(--w) * .165); }
+.hung.hoodie { --neck: calc(var(--w) * .074); }
+.hung .mock { display: block; }
+.hung .mock .base { filter: none; }
+.hook { position: absolute; left: calc(50% - 12px); top: -12px; width: 24px; height: 60px; fill: none; stroke: #8C8781; stroke-width: 2.6; stroke-linecap: round; }
+.fabric-light {
+  position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 5 / 6; pointer-events: none;
+  background: radial-gradient(75% 65% at 26% 16%, rgba(255, 236, 204, .3), transparent 70%), linear-gradient(105deg, transparent 55%, rgba(0, 0, 0, .28));
+  -webkit-mask: var(--cloth) center / 100% 100% no-repeat; mask: var(--cloth) center / 100% 100% no-repeat;
+}
+.rail:not(.ready) :is(.hung, .swing) { animation-play-state: paused; }
+@keyframes railIn { from { transform: translateX(100vw); } }
+/* hem trails while moving left, carries on past centre when the hanger stops, then settles */
+@keyframes railSwing { 0%, 12% { transform: rotate(-7deg); } 36% { transform: rotate(5deg); } 54% { transform: rotate(-2.8deg); } 71% { transform: rotate(1.4deg); } 86% { transform: rotate(-.6deg); } 100% { transform: none; } }
+@media (max-width: 1000px) {
+  .arrivals { --w: min(43vw, 200px); }
+  .arrivals .wrap { grid-template-columns: 1fr; gap: 0; }
+  .arrivals-copy { padding: 1.6rem 0 .4rem; }
+  .rail { justify-content: center; gap: 1rem; }
+  .rail::before, .rail::after { left: -50vw; }
+  .hung:nth-child(2), .hung:nth-child(3) { display: none; }
 }
 
 .marquee { background: var(--xmas-pine); color: var(--cream); overflow: hidden; border-bottom: 1px solid var(--ink); }

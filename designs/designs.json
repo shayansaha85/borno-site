@@ -29,6 +29,12 @@
   { "id": "D011", "name": "Ujjayanta Palace", "section": "heritage", "type": "hoodie", "price": 1099 },
 
   { "id": "D012", "name": "Unakoti", "section": "heritage", "type": "tshirt", "price": 699 },
-  { "id": "D012", "name": "Unakoti", "section": "heritage", "type": "hoodie", "price": 1099 }
+  { "id": "D012", "name": "Unakoti", "section": "heritage", "type": "hoodie", "price": 1099 },
+
+  { "id": "D013", "name": "Diet Pakka", "section": "proverbs", "type": "tshirt", "price": 699 },
+  { "id": "D013", "name": "Diet Pakka", "section": "proverbs", "type": "hoodie", "price": 1099 },
+
+  { "id": "D014", "name": "Gym From Tomorrow", "section": "proverbs", "color": "black", "type": "tshirt", "price": 699 },
+  { "id": "D014", "name": "Gym From Tomorrow", "section": "proverbs", "color": "black", "type": "hoodie", "price": 1099 }
 ]
 

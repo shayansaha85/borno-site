@@ -62,8 +62,8 @@ const collectionOf = (d) =>
 /* ---------- garment mockup (custom studio blanks in assets/garments, print layered on top) ---------- */
 // box = print area as % of the 1000x1200 image [left, top, width, height]; zoom/origin drive the 3 views.
 const GARMENTS = {
-  tshirt: { box: [30, 26, 40, 34], print: 2, fabric: [3.2, "49% 16%"] },
-  hoodie: { box: [32, 33, 36, 30], print: 2.1, fabric: [2.8, "50% 68%"] },
+  tshirt: { box: [30, 26, 40, 40], print: 2, fabric: [3.2, "49% 16%"] },
+  hoodie: { box: [32, 33, 36, 36], print: 2.1, fabric: [2.8, "50% 68%"] },
 };
 const VIEWS = {
   front: "Front",
